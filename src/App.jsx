@@ -3,23 +3,23 @@ import { useState } from "react";
 const holisticServices = [
   {
     num: "01",
-    title: "Osteopathic treatment",
-    text: "Hands-on manual therapy targeting pain, mobility, and function — delivered in clinic or in your home.",
+    title: "Allied health treatment",
+    text: "Hands-on manual therapy targeting pain, mobility, and function.",
   },
   {
     num: "02",
-    title: "Aged care — in-home visits",
-    text: "Clinical osteopathic care brought directly to older Australians, supporting independence, comfort, and quality of life.",
+    title: "Aged & NDIS care - in-home visits",
+    text: "Allied health care brought directly to older Australians and those with disabilities, supporting independence, comfort, and quality of life.",
   },
   {
     num: "03",
-    title: "Workplace injury prevention",
-    text: "Bespoke programs for large organisations — reducing injury rates, improving ergonomics, and keeping teams moving.",
+    title: "Workplace training & presentations",
+    text: "One-off sessions for organisations that want a focused presentation or training - practical tools to reduce injury risk, improve ergonomics, and help teams move and work more safely.",
   },
   {
     num: "04",
-    title: "Preventative health programs",
-    text: "Proactive, evidence-based planning to optimise long-term health outcomes — for individuals and care organisations.",
+    title: "On-site workplace health support",
+    text: "Regular attendance at your worksite - routine worksite checks, treatment when injuries arise, and continuity as part of your broader health and safety process.",
   },
 ];
 
@@ -170,7 +170,7 @@ export default function App() {
           <div className="section__inner">
             <header className="section__intro">
               <p className="u-label" style={{ marginBottom: "1rem" }}>
-                Whole-person care
+                Care across every setting
               </p>
               <h2 className="u-heading-lg">
                 Holistic care across every stage of life
