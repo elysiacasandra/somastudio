@@ -239,7 +239,7 @@ export default function App() {
               About the founder
             </p>
             <h2 className="u-heading-lg" style={{ marginBottom: "2.5rem" }}>
-              Meet Charles Robinson
+              Meet Dr Charles Robinson
             </h2>
             <div className="founder">
               <div className="founder__profile">
@@ -259,7 +259,7 @@ export default function App() {
                     Osteopath · Founder, Soma Studio
                   </p>
                   <a href="#contact" className="btn">
-                    Connect with Charlie
+                    Connect with Charles
                   </a>
                 </aside>
               </div>
@@ -289,7 +289,7 @@ export default function App() {
                   clinic door.
                 </p>
                 <p>
-                  Charlie is particularly passionate about aged care. He
+                  Charles is particularly passionate about aged care. He
                   believes older Australians deserve the same quality of allied
                   health support as any other population, and that the home -
                   not a waiting room - is often the most powerful place to
@@ -333,7 +333,7 @@ export default function App() {
               height={42}
             />
             <p className="site-footer__meta">
-              Soma Studio · Melbourne, Australia
+              charles@somastudio.au · Melbourne, Australia
             </p>
           </div>
         </footer>
