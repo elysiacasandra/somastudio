@@ -314,7 +314,7 @@ export default function App() {
                 we&apos;d love to talk.
               </p>
               <a
-                href="mailto:hello@somastudio.com.au?subject=Enquiry%20from%20Soma%20Studio%20website"
+                href="mailto:drcharlesrobinsonosteopathy@gmail.com?subject=Enquiry%20from%20Soma%20Studio%20website"
                 className="btn btn--inverse"
               >
                 Email Soma Studio
