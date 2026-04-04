@@ -27,17 +27,17 @@ const agedCareServices = [
   {
     num: "01",
     title: "In-home osteopathic assessment",
-    text: "A thorough initial assessment of pain, mobility, posture, falls risk, and functional goals — conducted in the comfort of your client's home.",
+    text: "A thorough initial assessment of pain, mobility, lifestyle, and functional goals - conducted in the comfort of your client's home.",
   },
   {
     num: "02",
     title: "Tailored hands-on treatment",
-    text: "Gentle, evidence-based manual therapy adapted to each client's age, condition, and care goals — never one-size-fits-all.",
+    text: "Gentle, evidence-based manual therapy adapted to each client's age, condition, and care goals - never one-size-fits-all.",
   },
   {
     num: "03",
-    title: "Falls prevention & functional movement",
-    text: "Targeted exercises and education to improve balance, strength, and confidence in movement — reducing falls risk meaningfully.",
+    title: "Exercise prescription & lifestyle guidance",
+    text: "Targeted exercises and education to improve balance, strength, confidence in movement and overall health.",
   },
   {
     num: "04",
@@ -210,9 +210,9 @@ export default function App() {
                 </h2>
                 <p className="u-prose">
                   We understand that for many older Australians, accessing
-                  quality allied health care is the barrier — not the desire for
+                  quality allied health care is the barrier - not the desire for
                   it. Soma Studio eliminates that barrier by bringing expert
-                  osteopathic care directly into the home.
+                  allied health care directly into the home.
                 </p>
                 <div style={{ marginTop: "2rem" }}>
                   <a href="#contact" className="btn btn--solid">
@@ -326,7 +326,7 @@ export default function App() {
         <footer className="site-footer section--dark">
           <div className="site-footer__inner">
             <img
-              src="/logo.png"
+              src="/logowhite.png"
               alt=""
               className="logo-img"
               width={160}
