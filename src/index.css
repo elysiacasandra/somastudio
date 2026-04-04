@@ -13,6 +13,7 @@
   --tracking-ui: 0.12em;
   --max: 1120px;
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --site-header-h: 4.75rem;
 }
 
 *,
@@ -137,7 +138,12 @@ button {
 .site-header__brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0;
+  line-height: 0;
+}
+
+.site-header__brand img {
+  border: 0;
 }
 
 .site-header__nav {
@@ -550,18 +556,31 @@ button {
 .mobile-nav {
   display: none;
   position: fixed;
-  inset: 0;
-  top: 57px;
-  background: var(--cream);
-  z-index: 99;
+  top: var(--site-header-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
   flex-direction: column;
   padding: 2rem 1.5rem;
   gap: 1.5rem;
   border-top: 1px solid var(--line);
+  background-color: #f6f4ef;
+  background-color: var(--cream);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  isolation: isolate;
 }
 
 .mobile-nav.is-open {
   display: flex;
+}
+
+@media (min-width: 900px) {
+  .mobile-nav {
+    display: none !important;
+  }
 }
 
 .mobile-nav a {

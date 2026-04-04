@@ -71,13 +71,7 @@ export default function App() {
       <header className="site-header">
         <div className="site-header__inner">
           <a href="#" className="site-header__brand" onClick={closeMenu}>
-            <img
-              src="/logo.png"
-              alt="Soma Studio"
-              className="logo-img"
-              width={180}
-              height={48}
-            />
+            <img src="/logo.png" alt="Soma Studio" className="logo-img" width={180} height={48} />
           </a>
           <nav className="site-header__nav" aria-label="Primary">
             {navLinks.map(({ href, label }) => (
@@ -101,20 +95,22 @@ export default function App() {
             </button>
           </div>
         </div>
-        <nav
-          className={`mobile-nav${menuOpen ? ' is-open' : ''}`}
-          aria-label="Mobile"
-        >
-          {navLinks.map(({ href, label }) => (
-            <a key={href} href={href} onClick={closeMenu}>
-              {label}
-            </a>
-          ))}
-          <a href="#contact" className="btn btn--solid" onClick={closeMenu}>
-            Get in touch
-          </a>
-        </nav>
       </header>
+
+      <nav
+        className={`mobile-nav${menuOpen ? ' is-open' : ''}`}
+        aria-label="Mobile"
+        aria-hidden={!menuOpen}
+      >
+        {navLinks.map(({ href, label }) => (
+          <a key={href} href={href} onClick={closeMenu}>
+            {label}
+          </a>
+        ))}
+        <a href="#contact" className="btn btn--solid" onClick={closeMenu}>
+          Get in touch
+        </a>
+      </nav>
 
       <main>
         <section className="hero section--tight-top" id="top">
