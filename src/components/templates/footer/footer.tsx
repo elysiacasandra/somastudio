@@ -40,12 +40,12 @@ const useStyles = makeStyles((theme: Theme) => ({
     height: 'auto',
     width: '140px',
   },
-  email: {
+  contactLink: {
     color: 'inherit',
     fontSize: '1.3rem',
     fontWeight: 300,
-    letterSpacing: '0.04em',
-    lineHeight: 1.5,
+    letterSpacing: '0.02em',
+    lineHeight: 1.6,
     textDecoration: 'none',
     transition: 'color 0.25s ease',
     '&:hover, &:focus': {
@@ -53,6 +53,11 @@ const useStyles = makeStyles((theme: Theme) => ({
     },
   },
   block: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(2),
+  },
+  column: {
     display: 'flex',
     flexDirection: 'column',
     gap: theme.spacing(2),
@@ -101,9 +106,6 @@ export const Footer = () => {
             width={logoWhite.width}
             height={logoWhite.height}
           />
-          <a href="mailto:info@somastudio.au" className={classes.email}>
-            info@somastudio.au
-          </a>
         </div>
 
         <div className={classes.block}>
@@ -114,19 +116,30 @@ export const Footer = () => {
           <p className={classes.text}>07:00 – 18:00 hrs</p>
         </div>
 
-        <div className={classes.block}>
-          <p className={classes.label}>Location</p>
-          <address className={classes.text}>
-            <a
-              href={MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={classes.addressLink}>
-              6 Plenty Rd, Preston VIC 3072,
-              <br />
-              Australia
+        <div className={classes.column}>
+          <div className={classes.block}>
+            <p className={classes.label}>Location</p>
+            <address className={classes.text}>
+              <a
+                href={MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={classes.addressLink}>
+                6 Plenty Rd, Preston VIC 3072,
+                <br />
+                Australia
+              </a>
+            </address>
+          </div>
+          <div className={classes.block}>
+            <p className={classes.label}>Contact</p>
+            <a href="mailto:info@somastudio.au" className={classes.contactLink}>
+              info@somastudio.au
             </a>
-          </address>
+            <a href="tel:+61456918429" className={classes.contactLink}>
+              0456 918 429
+            </a>
+          </div>
         </div>
       </div>
     </footer>
