@@ -57,10 +57,13 @@ const useStyles = makeStyles((theme: Theme) => ({
     flexDirection: 'column',
     gap: theme.spacing(2),
   },
-  column: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: theme.spacing(2),
+  locationContactColumn: {
+    display: 'contents',
+    [theme.breakpoints.up('md')]: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: theme.spacing(2),
+    },
   },
   label: {
     color: 'rgba(253, 252, 250, 0.85)',
@@ -116,7 +119,7 @@ export const Footer = () => {
           <p className={classes.text}>07:00 – 18:00 hrs</p>
         </div>
 
-        <div className={classes.column}>
+        <div className={classes.locationContactColumn}>
           <div className={classes.block}>
             <p className={classes.label}>Location</p>
             <address className={classes.text}>
