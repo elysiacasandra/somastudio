@@ -5,48 +5,80 @@ import Image from 'next/image';
 import logoWhite from '@src/icons/logo-white.png';
 import { CONTAINER_WIDTH, somaColors } from '@src/theme';
 
+const MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=6+Plenty+Rd,+Preston+VIC+3072,+Australia';
+
 const useStyles = makeStyles((theme: Theme) => ({
   footer: {
     backgroundColor: somaColors.ink,
     color: 'rgba(253, 252, 250, 0.5)',
-    padding: theme.spacing(5, 6),
+    padding: theme.spacing(8, 6),
     [theme.breakpoints.up('md')]: {
-      padding: theme.spacing(5, 8),
+      padding: theme.spacing(10, 8),
     },
   },
   inner: {
-    alignItems: 'center',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: theme.spacing(4),
-    justifyContent: 'space-between',
+    display: 'grid',
+    gap: theme.spacing(8),
     marginLeft: 'auto',
     marginRight: 'auto',
     maxWidth: `${CONTAINER_WIDTH / 10}rem`,
     width: '100%',
-    [theme.breakpoints.up('sm')]: {
-      flexDirection: 'row',
-      gap: theme.spacing(6),
+    [theme.breakpoints.up('md')]: {
+      gap: theme.spacing(10),
+      gridTemplateColumns: 'minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr)',
+      alignItems: 'start',
     },
+  },
+  brand: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(4),
   },
   logo: {
     display: 'block',
     height: 'auto',
     width: '140px',
   },
-  meta: {
+  email: {
+    color: 'inherit',
     fontSize: '1.3rem',
     fontWeight: 300,
     letterSpacing: '0.04em',
     lineHeight: 1.5,
-    margin: 0,
-    textAlign: 'center',
-    [theme.breakpoints.up('sm')]: {
-      textAlign: 'right',
+    textDecoration: 'none',
+    transition: 'color 0.25s ease',
+    '&:hover, &:focus': {
+      color: somaColors.white,
     },
   },
-  email: {
+  block: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: theme.spacing(2),
+  },
+  label: {
+    color: 'rgba(253, 252, 250, 0.85)',
+    fontSize: '1.1rem',
+    fontWeight: 400,
+    letterSpacing: '0.12em',
+    lineHeight: 1.4,
+    margin: 0,
+    textTransform: 'uppercase',
+  },
+  text: {
+    fontSize: '1.3rem',
+    fontWeight: 300,
+    letterSpacing: '0.02em',
+    lineHeight: 1.6,
+    margin: 0,
+  },
+  textSpaced: {
+    marginTop: theme.spacing(2),
+  },
+  addressLink: {
     color: 'inherit',
+    fontStyle: 'normal',
     textDecoration: 'none',
     transition: 'color 0.25s ease',
     '&:hover, &:focus': {
@@ -61,19 +93,41 @@ export const Footer = () => {
   return (
     <footer className={classes.footer}>
       <div className={classes.inner}>
-        <Image
-          src={logoWhite}
-          alt="Soma Studio"
-          className={classes.logo}
-          width={logoWhite.width}
-          height={logoWhite.height}
-        />
-        <p className={classes.meta}>
+        <div className={classes.brand}>
+          <Image
+            src={logoWhite}
+            alt="Soma Studio"
+            className={classes.logo}
+            width={logoWhite.width}
+            height={logoWhite.height}
+          />
           <a href="mailto:info@somastudio.au" className={classes.email}>
             info@somastudio.au
           </a>
-          {' · Melbourne, Australia'}
-        </p>
+        </div>
+
+        <div className={classes.block}>
+          <p className={classes.label}>Open hours</p>
+          <p className={classes.text}>Monday – Friday</p>
+          <p className={classes.text}>06:00 – 22:00 hrs</p>
+          <p className={`${classes.text} ${classes.textSpaced}`}>Saturday – Sunday</p>
+          <p className={classes.text}>07:00 – 18:00 hrs</p>
+        </div>
+
+        <div className={classes.block}>
+          <p className={classes.label}>Location</p>
+          <address className={classes.text}>
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={classes.addressLink}>
+              6 Plenty Rd, Preston VIC 3072,
+              <br />
+              Australia
+            </a>
+          </address>
+        </div>
       </div>
     </footer>
   );

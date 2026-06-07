@@ -1,12 +1,13 @@
 import { CssBaseline, Theme } from '@mui/material';
 import { makeStyles } from '@mui/styles';
 import { useRouter } from 'next/router';
-import React, { useState, useEffect, ReactElement } from 'react';
+import React, { useState, useEffect, ReactNode } from 'react';
 
 import { Footer } from '../footer';
 import { Header } from '../header';
 
 import { CtfMobileMenuGql } from '@src/components/features/ctf-components/ctf-mobile-menu/ctf-mobile-menu-gql';
+import { FloatingBookButton } from '@src/components/features/floating-book-button';
 
 const useStyles = makeStyles((theme: Theme) => ({
   content: {
@@ -20,7 +21,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 
 interface LayoutPropsInterface {
   preview: boolean;
-  children: ReactElement[];
+  children: ReactNode;
 }
 
 export const Layout: React.FC<LayoutPropsInterface> = ({ children }) => {
@@ -63,6 +64,8 @@ export const Layout: React.FC<LayoutPropsInterface> = ({ children }) => {
           setMenuOpen(newOpen);
         }}
       />
+
+      <FloatingBookButton hidden={isMenuOpen} />
     </>
   );
 };

@@ -1,13 +1,14 @@
 import Menu from '@mui/icons-material/Menu';
-import { AppBar, Container, IconButton, Theme, Toolbar, Box } from '@mui/material';
+import { AppBar, IconButton, Theme, Toolbar, Box } from '@mui/material';
 import { makeStyles } from '@mui/styles';
 import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 
+import { BOOKING_PAGE_SLUG } from '@src/components/features/cliniko-booking';
 import { CtfNavigationGql } from '@src/components/features/ctf-components/ctf-navigation/ctf-navigation-gql';
 import { Link } from '@src/components/shared/link';
 import logoBlack from '@src/icons/logo-black.png';
-import { HEADER_HEIGHT, HEADER_HEIGHT_MD, CONTAINER_WIDTH } from '@src/theme';
+import { CONTAINER_WIDTH, HEADER_HEIGHT, HEADER_HEIGHT_MD, somaColors } from '@src/theme';
 
 const useStyles = makeStyles((theme: Theme) => ({
   appbar: {
@@ -15,49 +16,55 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
   toolbar: {
     minHeight: HEADER_HEIGHT_MD,
-    paddingLeft: 0,
-    paddingRight: 0,
+    paddingLeft: theme.spacing(6),
+    paddingRight: theme.spacing(6),
     [theme.breakpoints.up('md')]: {
       minHeight: HEADER_HEIGHT,
+      paddingLeft: theme.spacing(8),
+      paddingRight: theme.spacing(8),
     },
   },
   toolbarContent: {
     alignItems: 'center',
-    display: 'flex',
-    flexDirection: 'row',
-    height: '100%',
-    justifyContent: 'space-between',
+    display: 'grid',
+    gap: theme.spacing(4),
+    gridTemplateColumns: '1fr auto',
+    marginLeft: 'auto',
+    marginRight: 'auto',
+    maxWidth: `${CONTAINER_WIDTH / 10}rem`,
+    width: '100%',
+    [theme.breakpoints.up('md')]: {
+      gap: theme.spacing(6),
+      gridTemplateColumns: '1fr auto 1fr',
+    },
   },
-  logo: {
-    display: 'block',
-    maxWidth: '120px',
-    height: 'auto',
+  brand: {
+    justifySelf: 'start',
+  },
+  navCenter: {
+    justifySelf: 'center',
+  },
+  actions: {
+    alignItems: 'center',
+    display: 'flex',
+    gap: theme.spacing(3),
+    justifySelf: 'end',
   },
   menuWrapper: {
     alignItems: 'center',
     display: 'flex',
+    justifyContent: 'center',
   },
-  accountMenu: {
-    alignItems: 'center',
-    display: 'flex',
-    listStyle: 'none',
-    margin: 0,
-    padding: 0,
-  },
-
-  accountMenuItem: {
-    '& + &': {
-      marginLeft: theme.spacing(8),
-
-      [theme.breakpoints.up('lg')]: {
-        marginLeft: theme.spacing(10),
-      },
-    },
-    '& .MuiButton-startIcon': {
-      marginRight: '0.4rem',
-    },
-    '& .MuiButton-iconSizeSmall > :first-child': {
-      fontSize: '1.5rem',
+  bookButton: {
+    backgroundColor: `${somaColors.ink} !important`,
+    borderRadius: '999px !important',
+    color: `${somaColors.white} !important`,
+    flexShrink: 0,
+    paddingLeft: `${theme.spacing(5)} !important`,
+    paddingRight: `${theme.spacing(5)} !important`,
+    whiteSpace: 'nowrap',
+    '&:hover, &:focus': {
+      backgroundColor: `${somaColors.accent} !important`,
     },
   },
   corporateLogo: {
@@ -81,41 +88,49 @@ export const Header = (props: HeaderPropsInterface) => {
   return (
     <AppBar position="sticky" color="secondary" elevation={0} className={classes.appbar}>
       <Toolbar className={classes.toolbar} disableGutters>
-        <Container
-          className={classes.toolbarContent}
-          disableGutters
-          maxWidth={false}
-          style={{
-            maxWidth: `${CONTAINER_WIDTH / 10}rem`,
-          }}>
-          <Link href="/" withoutMaterial title={t('common.homepage')}>
-            <Image
-              src={logoBlack}
-              alt={t('common.homepage')}
-              className={classes.corporateLogo}
-              width={logoBlack.width}
-              height={logoBlack.height}
-              priority
-            />
-          </Link>
-          <Box display={{ xs: 'none', md: 'block' }}>
+        <div className={classes.toolbarContent}>
+          <div className={classes.brand}>
+            <Link href="/" withoutMaterial title={t('common.homepage')}>
+              <Image
+                src={logoBlack}
+                alt={t('common.homepage')}
+                className={classes.corporateLogo}
+                width={logoBlack.width}
+                height={logoBlack.height}
+                priority
+              />
+            </Link>
+          </div>
+
+          <Box className={classes.navCenter} display={{ xs: 'none', md: 'flex' }}>
             <div className={classes.menuWrapper}>
               <CtfNavigationGql />
             </div>
           </Box>
-        </Container>
 
-        {/* menu button */}
-        <Box display={{ md: 'none' }}>
-          <IconButton
-            title={t('navigation.mobileMenuButton')}
-            onClick={() => onMenuClick?.()}
-            aria-controls="mobile-menu"
-            aria-expanded={isMenuOpen}
-            aria-haspopup="dialog">
-            <Menu />
-          </IconButton>
-        </Box>
+          <div className={classes.actions}>
+            <Box display={{ xs: 'none', md: 'block' }}>
+              <Link
+                href={`/${BOOKING_PAGE_SLUG}`}
+                isButton
+                variant="contained"
+                className={classes.bookButton}
+                title="Book now">
+                Book now
+              </Link>
+            </Box>
+            <Box display={{ md: 'none' }}>
+              <IconButton
+                title={t('navigation.mobileMenuButton')}
+                onClick={() => onMenuClick?.()}
+                aria-controls="mobile-menu"
+                aria-expanded={isMenuOpen}
+                aria-haspopup="dialog">
+                <Menu />
+              </IconButton>
+            </Box>
+          </div>
+        </div>
       </Toolbar>
     </AppBar>
   );

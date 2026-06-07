@@ -6,7 +6,7 @@ import { NavigationFieldsFragment } from './__generated/ctf-navigation.generated
 import { getLinkDisplayText, getLinkHrefPrefix } from './utils';
 
 import { Link } from '@src/components/shared/link';
-import { HEADER_HEIGHT, HEADER_HEIGHT_MD, somaColors } from '@src/theme';
+import { somaColors } from '@src/theme';
 
 const useStyles = makeStyles((theme: Theme) => ({
   menu: {
@@ -25,16 +25,15 @@ const useStyles = makeStyles((theme: Theme) => ({
     letterSpacing: '0.12em',
     textTransform: 'uppercase',
     color: somaColors.inkMuted,
-    minHeight: HEADER_HEIGHT_MD,
     marginRight: theme.spacing(6),
     position: 'relative',
 
-    [theme.breakpoints.up('md')]: {
-      minHeight: HEADER_HEIGHT,
-    },
-
     [theme.breakpoints.up('lg')]: {
       marginRight: theme.spacing(8),
+    },
+
+    '&:last-child': {
+      marginRight: 0,
     },
 
     '& a': {
