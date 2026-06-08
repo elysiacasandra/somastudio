@@ -1,3 +1,8 @@
+/**
+ * INTERVIEW: Production security — HSTS, MIME sniffing, referrer policy on all routes.
+ * CSP is frame-ancestors only so Contentful editor can iframe the site for live preview.
+ * Full script-src CSP would block Cliniko embed + Google Fonts without careful allowlists.
+ */
 const securityHeaders = [
   {
     key: 'X-DNS-Prefetch-Control',

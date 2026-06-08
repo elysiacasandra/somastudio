@@ -1,59 +1,29 @@
-import { dehydrate, QueryClient } from '@tanstack/react-query';
-import { NextPage, NextPageContext } from 'next';
+import { GetStaticProps, NextPage } from 'next';
 
-import { useCtfFooterQuery } from '@src/components/features/ctf-components/ctf-footer/__generated/ctf-footer.generated';
-import { useCtfNavigationQuery } from '@src/components/features/ctf-components/ctf-navigation/__generated/ctf-navigation.generated';
-import { useCtfPageQuery } from '@src/components/features/ctf-components/ctf-page/__generated/ctf-page.generated';
-import CtfPageGgl from '@src/components/features/ctf-components/ctf-page/ctf-page-gql';
-import { getServerSideTranslations } from '@src/lib/get-serverside-translations';
-import { prefetchPromiseArr } from '@src/lib/prefetch-promise-array';
+import CtfPageGql from '@src/components/features/ctf-components/ctf-page/ctf-page-gql';
+import { getRevalidateSeconds } from '@src/lib/isr-config';
+import { prefetchPageProps } from '@src/lib/prefetch-page-props';
 
 const LangPage: NextPage = () => {
-  return <CtfPageGgl slug="/" />;
+  return <CtfPageGql slug="/" />;
 };
 
-export const getServerSideProps = async ({ locale, query }: NextPageContext) => {
-  const preview = Boolean(query.preview);
-
+/**
+ * INTERVIEW: ISR — pages are statically generated at build/first request, then cached at the edge.
+ * revalidate: time-based background refresh; /api/revalidate provides on-demand invalidation on publish.
+ * preview: true (Next.js Preview Mode via /api/preview) bypasses cache for Contentful draft content.
+ */
+export const getStaticProps: GetStaticProps = async ({ locale, preview }) => {
   try {
-    const queryClient = new QueryClient();
-
-    // Default queries
-    const prefetchPromises = [
-      queryClient.prefetchQuery(
-        useCtfPageQuery.getKey({ slug: 'home', locale, preview }),
-        useCtfPageQuery.fetcher({ slug: 'home', locale, preview }),
-      ),
-      queryClient.prefetchQuery(
-        useCtfNavigationQuery.getKey({ locale, preview }),
-        useCtfNavigationQuery.fetcher({ locale, preview }),
-      ),
-      queryClient.prefetchQuery(
-        useCtfFooterQuery.getKey({ locale, preview }),
-        useCtfFooterQuery.fetcher({ locale, preview }),
-      ),
-    ];
-
-    // Dynamic queries
-    const pageData = await useCtfPageQuery.fetcher({ slug: 'home', locale, preview })();
-    const page = pageData.pageCollection?.items[0];
-
-    const topSection = page?.topSectionCollection?.items;
-    const content = page?.pageContent;
-    const extraSection = page?.extraSectionCollection?.items;
-
-    await Promise.all([
-      ...prefetchPromises,
-      ...prefetchPromiseArr({ inputArr: topSection, locale, queryClient }),
-      ...prefetchPromiseArr({ inputArr: extraSection, locale, queryClient }),
-      ...prefetchPromiseArr({ inputArr: [content], locale, queryClient }),
-    ]);
+    const props = await prefetchPageProps({
+      slug: 'home',
+      locale,
+      preview: preview ?? false,
+    });
 
     return {
-      props: {
-        ...(await getServerSideTranslations(locale)),
-        dehydratedState: dehydrate(queryClient),
-      },
+      props,
+      revalidate: getRevalidateSeconds(),
     };
   } catch {
     return {

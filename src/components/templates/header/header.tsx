@@ -91,6 +91,7 @@ export const Header = (props: HeaderPropsInterface) => {
         <div className={classes.toolbarContent}>
           <div className={classes.brand}>
             <Link href="/" withoutMaterial title={t('common.homepage')}>
+              {/* INTERVIEW: LCP — priority hints next/image to preload logo (likely LCP on interior pages). */}
               <Image
                 src={logoBlack}
                 alt={t('common.homepage')}

@@ -10,10 +10,15 @@ import { useEffect, useState } from 'react';
 import { Layout } from '@src/components/templates/layout/layout';
 import { useContentfulContext, ContentfulContentProvider } from '@src/contentful-context';
 import { queryConfig } from '@src/lib/gql-client';
-import colorfulTheme from '@src/theme';
+import somaTheme from '@src/theme';
 import contentfulConfig from 'contentful.config';
 import nextI18nConfig from 'next-i18next.config';
 
+/**
+ * INTERVIEW: Real-time / dynamic — not a static site.
+ * ?preview=true enables Contentful Live Preview (inspector + live updates) for editors only.
+ * Production traffic uses the delivery API; preview token never required for public users.
+ */
 const LivePreviewProvider = ({ children }) => {
   const { previewActive, locale } = useContentfulContext();
 
@@ -40,7 +45,8 @@ const CustomApp = ({
   const { previewActive } = useContentfulContext();
 
   useEffect(() => {
-    // when component is mounting we remove server side rendered css:
+    // INTERVIEW: MUI JSS SSR — styles injected in _document, removed after hydration to avoid duplication.
+    // Trade-off: extra SSR work vs FOUC. App Router + CSS-in-JS migration would simplify this.
     const jssStyles = document.querySelector('#jss-server-side');
 
     if (jssStyles && jssStyles.parentNode) {
@@ -81,7 +87,8 @@ const CustomApp = ({
           <QueryClientProvider client={queryClient}>
             <ReactQueryDevtools initialIsOpen={false} />
             <StyledEngineProvider injectFirst>
-              <ThemeProvider theme={colorfulTheme}>
+              <ThemeProvider theme={somaTheme}>
+                {/* INTERVIEW: Hydration boundary — ISR-prefetched React Query cache reused on client (no refetch on mount). */}
                 <Hydrate state={dehydratedState}>
                   <Layout preview={previewActive}>
                     <Component {...pageProps} err={err} />

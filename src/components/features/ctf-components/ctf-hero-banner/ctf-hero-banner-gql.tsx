@@ -10,6 +10,7 @@ interface CtfHeroGqlPropsInterface {
   preview: boolean;
 }
 
+// INTERVIEW: Live preview pattern — GQL wrapper fetches, useContentfulLiveUpdates subscribes to draft changes.
 export const CtfHeroGql = (props: CtfHeroGqlPropsInterface) => {
   const { id, locale, preview } = props;
   const { data, isLoading } = useCtfHeroBannerQuery({

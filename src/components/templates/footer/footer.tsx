@@ -5,6 +5,10 @@ import Image from 'next/image';
 import logoWhite from '@src/icons/logo-white.png';
 import { CONTAINER_WIDTH, somaColors } from '@src/theme';
 
+/**
+ * INTERVIEW: Code-owned footer — not Contentful-driven. Prevents editors breaking contact/hours/address.
+ * locationContactColumn uses display:contents on mobile so Location/Contact get equal section spacing.
+ */
 const MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=6+Plenty+Rd,+Preston+VIC+3072,+Australia';
 

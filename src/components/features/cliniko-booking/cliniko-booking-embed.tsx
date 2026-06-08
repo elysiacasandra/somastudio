@@ -37,6 +37,11 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
 }));
 
+/**
+ * INTERVIEW: Dynamic / real-time — third-party booking (not CMS-static).
+ * Client-only iframe; postMessage resize avoids scroll traps but can cause CLS when height changes.
+ * Failure mode: Cliniko outage affects booking only — rest of site remains SSR-served.
+ */
 export const ClinikoBookingEmbed = () => {
   const classes = useStyles();
   const iframeRef = useRef<HTMLIFrameElement>(null);

@@ -18,8 +18,9 @@ const { withPlugins } = nextComposePlugins.extend(() => ({}));
 module.exports = withPlugins(plugins, {
   i18n,
   /**
-   * add the environment variables you would like exposed to the client here
-   * documentation: https://nextjs.org/docs/api-reference/next.config.js/environment-variables
+   * INTERVIEW: Security trade-off — Contentful tokens inlined into client bundle.
+   * Enables React Query hooks to fetch from browser; CDA is read-only. Prefer server-only for sensitive ops.
+   * docs: https://nextjs.org/docs/api-reference/next.config.js/environment-variables
    */
   env: {
     ENVIRONMENT_NAME: process.env.ENVIRONMENT_NAME,
@@ -57,8 +58,8 @@ module.exports = withPlugins(plugins, {
   headers,
 
   /**
-   * https://nextjs.org/docs/basic-features/image-optimization
-   * Settings are the defaults
+   * INTERVIEW: CWV / cost — Vercel Image Optimization resizes Contentful assets per device.
+   * Reduces bytes on mobile; Contentful CDN still serves source images.
    */
   images: {
     deviceSizes: [320, 420, 768, 1024, 1200, 1600],

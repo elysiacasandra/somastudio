@@ -33,6 +33,7 @@ interface FloatingBookButtonProps {
   hidden?: boolean;
 }
 
+// INTERVIEW: Business value — mobile conversion CTA. Hidden when menu open to avoid overlap (CLS/UX).
 export const FloatingBookButton = ({ hidden = false }: FloatingBookButtonProps) => {
   const classes = useStyles();
 

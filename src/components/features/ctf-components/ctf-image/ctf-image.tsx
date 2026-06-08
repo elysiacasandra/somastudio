@@ -7,6 +7,10 @@ interface CtfImagePropsInterface extends ImageProps {
   showDescription?: boolean;
 }
 
+/**
+ * INTERVIEW: CWV — next/image + Contentful blur placeholder (w=100) improves perceived LCP.
+ * Opacity fade-in after onLoad; explicit width/height from CMS props prevent CLS.
+ */
 export const CtfImage = ({
   src,
   description,

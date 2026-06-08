@@ -2,6 +2,10 @@ import { CodegenConfig } from '@graphql-codegen/cli';
 
 import { fetchConfig } from './src/lib/fetchConfig';
 
+/**
+ * INTERVIEW: Data layer — colocated .graphql → typed React Query hooks (useCtfXxxQuery, .fetcher, .getKey).
+ * Same fetcher for SSR prefetch and client hooks = one source of truth. Schema introspected from Contentful CDA.
+ */
 export const config: CodegenConfig = {
   overwrite: true,
   ignoreNoDocuments: true,

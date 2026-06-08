@@ -24,8 +24,12 @@ export const ContentfulContext = createContext<ContentfulContextInterface>(conte
 
 export const useContentfulContext = () => useContext(ContentfulContext);
 
+/**
+ * INTERVIEW: Preview — production ISR serves published content from cache.
+ * Editors enter via /api/preview (Next.js Preview Mode) or legacy ?preview=true query param.
+ */
 const ContentfulContentProvider = ({ children, router }) => {
-  const previewActive = !!router.query.preview;
+  const previewActive = router.isPreview || !!router.query.preview;
 
   return (
     <ContentfulContext.Provider

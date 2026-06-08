@@ -14,7 +14,11 @@ interface Props {
   slug: string;
 }
 
-const CtfPageGgl = ({ slug: slugFromProps }: Props) => {
+/**
+ * INTERVIEW: SEO — per-page title, description, OG image from Contentful (SSR HTML includes meta via Head).
+ * INTERVIEW: Real-time — useContentfulLiveUpdates pushes draft edits to editors without redeploy.
+ */
+const CtfPageGql = ({ slug: slugFromProps }: Props) => {
   const slug = !slugFromProps || slugFromProps === '/' ? 'home' : slugFromProps;
 
   const { previewActive, locale } = useContentfulContext();
@@ -72,6 +76,7 @@ const CtfPageGgl = ({ slug: slugFromProps }: Props) => {
           <meta
             key="og:image"
             property="og:image"
+            // INTERVIEW: Contentful image API transforms — correct OG dimensions without storing separate assets.
             content={`${metaTags.image.url}?w=1200&h=630&f=faces&fit=fill`}
           />
         )}
@@ -89,4 +94,4 @@ const CtfPageGgl = ({ slug: slugFromProps }: Props) => {
   );
 };
 
-export default CtfPageGgl;
+export default CtfPageGql;

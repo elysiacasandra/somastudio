@@ -24,6 +24,10 @@ interface LayoutPropsInterface {
   children: ReactNode;
 }
 
+/**
+ * INTERVIEW: Shell boundary — header/footer/CTAs are code-owned (brand consistency).
+ * Page body (children) is CMS-driven. Nav menu items still come from Contentful.
+ */
 export const Layout: React.FC<LayoutPropsInterface> = ({ children }) => {
   const [isMenuOpen, setMenuOpen] = useState(false);
   const classes = useStyles();

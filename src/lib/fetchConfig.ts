@@ -1,3 +1,8 @@
+/**
+ * INTERVIEW: Security trade-off — tokens are available client-side (via next.config.js env).
+ * CDA/CPA tokens are read-only; acceptable for public CMS content but not for secrets.
+ * Tighter approach: fetch only in getServerSideProps / API routes with server-only env vars.
+ */
 export const fetchConfig = {
   endpoint: `https://graphql.contentful.com/content/v1/spaces/${String(
     process.env.CONTENTFUL_SPACE_ID,
@@ -25,6 +30,7 @@ export function customFetcher<TData, TVariables extends { preview?: boolean | nu
     const res = await fetch(fetchConfig.endpoint as string, {
       method: 'POST',
       ...options,
+      // INTERVIEW: Preview vs delivery API — same fetcher, different token. Driven by ?preview=true.
       ...(variables?.preview ? fetchConfig.previewParams : fetchConfig.params),
       body: JSON.stringify({ query, variables }),
     });

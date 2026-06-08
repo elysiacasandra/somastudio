@@ -1,5 +1,10 @@
 import dynamic from 'next/dynamic';
 
+/**
+ * INTERVIEW: Performance — each CMS component type is a separate JS chunk (next/dynamic).
+ * Users only download code for components on the current page. Helps mobile parse time and LCP.
+ * componentMap = presentational (data in props); componentGqlMap = fetches by id when needed.
+ */
 const pageTopicMap = {
   TopicProduct: dynamic(() =>
     import('@src/components/features/ctf-components/ctf-product/ctf-product-gql').then(module => module.CtfProductGql),
@@ -68,8 +73,5 @@ export const componentGqlMap = {
   ),
   TopicPerson: dynamic(() =>
     import('@src/components/features/ctf-components/ctf-person/ctf-person-gql').then(module => module.CtfPersonGql),
-  ),
-  ComponentFooter: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-footer/ctf-footer-gql').then(module => module.CtfFooterGql),
   ),
 };

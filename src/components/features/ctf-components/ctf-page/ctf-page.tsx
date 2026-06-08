@@ -6,6 +6,10 @@ import { ComponentResolver } from '@src/components/shared/component-resolver';
 import { PageContainer } from '@src/components/templates/page-container';
 import LayoutContext, { defaultLayout } from '@src/layout-context';
 
+/**
+ * INTERVIEW: Boundary — CMS drives page structure; booking is a code-owned integration.
+ * Cliniko owns real-time availability — we render shell + iframe, not static booking UI.
+ */
 const CtfPage = (props: CtfPageFieldsFragment) => {
   const isBookingPage = props.slug === BOOKING_PAGE_SLUG;
   const topSection =

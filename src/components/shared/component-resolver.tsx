@@ -22,6 +22,12 @@ interface Props {
   inline?: boolean;
 }
 
+/**
+ * INTERVIEW: Architectural hinge — dual data path for CMS components.
+ * 1. ISR/SSG prefetched full fragment → render presentational component (componentMap) — no extra fetch.
+ * 2. Only __typename + sys.id → lazy GQL fetch (componentGqlMap) — smaller page query, extra round-trip.
+ * shouldForceGql detects which path based on props shape (>3 keys = data already present).
+ */
 export const ComponentResolver = (props: Props) => {
   const { componentProps, inline = false } = props;
   const { previewActive } = useContentfulContext();

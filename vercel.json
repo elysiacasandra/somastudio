@@ -2,5 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "buildCommand": "NEXT_PUBLIC_BASE_URL=\"${NEXT_PUBLIC_BASE_URL:-https://$VERCEL_URL}\" yarn build",
-  "installCommand": "yarn install"
+  "installCommand": "yarn install",
+  "env": {
+    "REVALIDATE_SECONDS": "60"
+  }
 }
