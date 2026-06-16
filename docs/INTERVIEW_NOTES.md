@@ -14,32 +14,32 @@ Use this as a walkthrough guide. The codebase has inline `INTERVIEW:` comments a
 
 ### What we chose
 
-| Layer | Strategy | Why |
-|-------|----------|-----|
+| Layer                            | Strategy                                  | Why                                                                                      |
+| -------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------- |
 | Marketing pages (`/`, `/[slug]`) | **ISR** (`getStaticProps` + `revalidate`) | Edge-cached HTML, low TTFB on repeat visits, full SEO; stale pages refresh in background |
-| New CMS pages | **`fallback: 'blocking'`** | Slugs published after deploy generate on first request — no full redeploy needed |
-| Preview / drafts | **Next.js Preview Mode** (`/api/preview`) | Bypasses ISR cache; `getStaticProps` runs per request with `preview: true` |
-| 404 page | **ISR** (`getStaticProps` + `revalidate`) | Cached shell; nav prefetched at build/regeneration |
-| CMS sections | **Build-time prefetch → client hydrate** | Server fetches GraphQL in parallel, dehydrates React Query cache, client reuses it |
-| Booking page | **ISR shell + client iframe** | SEO/metadata from Contentful; live availability from Cliniko |
-| CMS components | **Dynamic import per type** | Only download JS for components on the current page |
+| New CMS pages                    | **`fallback: 'blocking'`**                | Slugs published after deploy generate on first request — no full redeploy needed         |
+| Preview / drafts                 | **Next.js Preview Mode** (`/api/preview`) | Bypasses ISR cache; `getStaticProps` runs per request with `preview: true`               |
+| 404 page                         | **ISR** (`getStaticProps` + `revalidate`) | Cached shell; nav prefetched at build/regeneration                                       |
+| CMS sections                     | **Build-time prefetch → client hydrate**  | Server fetches GraphQL in parallel, dehydrates React Query cache, client reuses it       |
+| Booking page                     | **ISR shell + client iframe**             | SEO/metadata from Contentful; live availability from Cliniko                             |
+| CMS components                   | **Dynamic import per type**               | Only download JS for components on the current page                                      |
 
 ### Two-layer revalidation
 
-| Trigger | Mechanism | Latency |
-|---------|-----------|---------|
-| **Time-based** | `revalidate: REVALIDATE_SECONDS` (default 60s) | Background regeneration after interval |
-| **On-demand** | Contentful webhook → `POST /api/revalidate?secret=...` | Immediate cache invalidation on publish |
+| Trigger        | Mechanism                                              | Latency                                 |
+| -------------- | ------------------------------------------------------ | --------------------------------------- |
+| **Time-based** | `revalidate: REVALIDATE_SECONDS` (default 60s)         | Background regeneration after interval  |
+| **On-demand**  | Contentful webhook → `POST /api/revalidate?secret=...` | Immediate cache invalidation on publish |
 
-### What we did *not* choose (and why — say this confidently)
+### What we did _not_ choose (and why — say this confidently)
 
-| Alternative | Why not | When you *would* switch |
-|-------------|---------|-------------------------|
-| **SSR every request** | Higher TTFB, Contentful API cost per page view | Fully dynamic per-user content, no cacheability |
-| **Pure SSG (no revalidate)** | Content changes need full rebuilds | Truly immutable marketing sites |
-| **App Router + RSC** | Pages Router starter; MUI JSS SSR pattern established | Greenfield or when PPR/streaming ROI is clear |
-| **Partial Prerendering (PPR)** | Not available in Pages Router | App Router: static shell streams while CMS body resolves |
-| **Client-only fetch** | Bad for SEO and slow perceived load | Dashboards behind auth |
+| Alternative                    | Why not                                               | When you _would_ switch                                  |
+| ------------------------------ | ----------------------------------------------------- | -------------------------------------------------------- |
+| **SSR every request**          | Higher TTFB, Contentful API cost per page view        | Fully dynamic per-user content, no cacheability          |
+| **Pure SSG (no revalidate)**   | Content changes need full rebuilds                    | Truly immutable marketing sites                          |
+| **App Router + RSC**           | Pages Router starter; MUI JSS SSR pattern established | Greenfield or when PPR/streaming ROI is clear            |
+| **Partial Prerendering (PPR)** | Not available in Pages Router                         | App Router: static shell streams while CMS body resolves |
+| **Client-only fetch**          | Bad for SEO and slow perceived load                   | Dashboards behind auth                                   |
 
 ### Key files
 
@@ -53,7 +53,7 @@ Use this as a walkthrough guide. The codebase has inline `INTERVIEW:` comments a
 
 ### Sound bite
 
-*"ISR is the sweet spot for CMS sites: users get edge-cached HTML for Core Web Vitals, Contentful API calls amortize across traffic, and on-demand revalidation means editors see publishes within seconds — not after a full redeploy."*
+_"ISR is the sweet spot for CMS sites: users get edge-cached HTML for Core Web Vitals, Contentful API calls amortize across traffic, and on-demand revalidation means editors see publishes within seconds — not after a full redeploy."_
 
 ---
 
@@ -68,10 +68,12 @@ Use this as a walkthrough guide. The codebase has inline `INTERVIEW:` comments a
 
 ### Contentful webhook setup
 
-1. In Contentful → Settings → Webhooks, create a webhook on **Publish** for the `page` content type.
-2. URL: `https://your-domain.com/api/revalidate?secret=YOUR_REVALIDATION_SECRET`
-3. The endpoint extracts `fields.slug` from the webhook payload automatically.
-4. Alternatively POST `{ "slug": "about" }` in the body.
+See **`docs/CONTENTFUL_WEBHOOK.md`** for full steps.
+
+1. Webhook URL: `https://your-domain.com/api/revalidate?secret=YOUR_REVALIDATION_SECRET`
+2. Triggers: Entry → **Publish** (no content-type filter — all entry types)
+3. **Page** publish → revalidates that slug's paths
+4. **Navigation / components** (no slug) → revalidates **all pages**
 
 ### Preview setup
 
@@ -80,13 +82,9 @@ Use this as a walkthrough guide. The codebase has inline `INTERVIEW:` comments a
 2. Editors get Next.js Preview Mode cookies → draft content, live updates, inspector mode.
 3. Exit preview: `/api/exit-preview`
 
-### Known trade-off (say this proactively)
-
-Nav/footer are prefetched into every page's static HTML. Publishing a **navigation** entry does not automatically revalidate all pages — only the revalidated slug's paths. Mitigation: extend the webhook to call `res.revalidate()` for all paths when `navigationMenu` publishes, or rely on the 60s time-based window.
-
 ### Sound bite
 
-*"Two-layer cache invalidation: time-based ISR is the safety net; on-demand revalidation is the editor experience guarantee. React Query staleTime mirrors the ISR window so client and edge caches stay coherent."*
+_"Two-layer cache invalidation: time-based ISR is the safety net; on-demand revalidation is the editor experience guarantee. Nav and component publishes revalidate all pages; page publishes revalidate only that route."_
 
 ---
 
@@ -113,28 +111,28 @@ Nav/footer are prefetched into every page's static HTML. Publishing a **navigati
 
 ### Cost connection
 
-| Choice | Cost impact |
-|--------|-------------|
-| ISR vs SSR | ↓ Vercel serverless invocations, ↓ Contentful API calls per visitor |
-| On-demand revalidation | One regeneration per publish, not per page view |
-| Parallel prefetch at generation time | ↑ API calls per regeneration, ↓ client waterfalls |
-| Dynamic imports | ↓ JS bytes on mobile |
+| Choice                               | Cost impact                                                         |
+| ------------------------------------ | ------------------------------------------------------------------- |
+| ISR vs SSR                           | ↓ Vercel serverless invocations, ↓ Contentful API calls per visitor |
+| On-demand revalidation               | One regeneration per publish, not per page view                     |
+| Parallel prefetch at generation time | ↑ API calls per regeneration, ↓ client waterfalls                   |
+| Dynamic imports                      | ↓ JS bytes on mobile                                                |
 
 ### Sound bite
 
-*"ISR shifts cost from per-request to per-publish plus occasional background refresh — the economics of a CMS site at scale."*
+_"ISR shifts cost from per-request to per-publish plus occasional background refresh — the economics of a CMS site at scale."_
 
 ---
 
 ## 4. Dynamic, personalized, and real-time elements
 
-| Feature | Mechanism | Audience |
-|---------|-----------|----------|
-| **Contentful Live Preview** | `/api/preview` → Preview Mode → `useContentfulLiveUpdates` | Editors |
-| **Inspector mode** | Click-to-edit overlays in Contentful iframe | Editors |
-| **Cliniko booking** | Third-party iframe + `postMessage` resize/scroll | Customers — real availability |
-| **i18n** | `next-i18next` locale + Contentful `locale` param | Multi-market |
-| **Floating Book CTA** | Client-side, mobile-only | Conversion UX |
+| Feature                     | Mechanism                                                  | Audience                      |
+| --------------------------- | ---------------------------------------------------------- | ----------------------------- |
+| **Contentful Live Preview** | `/api/preview` → Preview Mode → `useContentfulLiveUpdates` | Editors                       |
+| **Inspector mode**          | Click-to-edit overlays in Contentful iframe                | Editors                       |
+| **Cliniko booking**         | Third-party iframe + `postMessage` resize/scroll           | Customers — real availability |
+| **i18n**                    | `next-i18next` locale + Contentful `locale` param          | Multi-market                  |
+| **Floating Book CTA**       | Client-side, mobile-only                                   | Conversion UX                 |
 
 **Not implemented:** user personalization, A/B testing, AI — discuss **Vercel AI SDK** for streaming wellness Q&A.
 
@@ -196,13 +194,13 @@ Nav/footer are prefetched into every page's static HTML. Publishing a **navigati
 
 ### Not in use — good interview fodder
 
-| Feature | Relevance |
-|---------|-----------|
+| Feature                  | Relevance                                    |
+| ------------------------ | -------------------------------------------- |
 | **Partial Prerendering** | App Router static shell + streaming CMS body |
-| **Edge Middleware** | Geo redirects, A/B |
-| **Vercel Workflows** | Stateful booking if replacing Cliniko |
-| **AI SDK** | Streaming chat, editor assist |
-| **Speed Insights** | CWV feedback loop |
+| **Edge Middleware**      | Geo redirects, A/B                           |
+| **Vercel Workflows**     | Stateful booking if replacing Cliniko        |
+| **AI SDK**               | Streaming chat, editor assist                |
+| **Speed Insights**       | CWV feedback loop                            |
 
 ---
 
@@ -235,14 +233,14 @@ Time-based `revalidate: 60` is the fallback — content updates within 60s regar
 
 ## Quick reference — commented files
 
-| Topic | File |
-|-------|------|
-| ISR pages | `src/pages/index.tsx`, `src/pages/[slug].tsx` |
-| Shared prefetch | `src/lib/prefetch-page-props.ts` |
-| Revalidate interval | `src/lib/isr-config.ts` |
-| On-demand revalidation | `src/pages/api/revalidate.ts` |
-| Preview mode | `src/pages/api/preview.ts`, `src/contentful-context.tsx` |
-| Client cache policy | `src/lib/gql-client.ts` |
-| Hydration + live preview | `src/pages/_app.tsx` |
-| Component data path | `src/components/shared/component-resolver.tsx` |
-| Booking boundary | `src/components/features/cliniko-booking/cliniko-booking-embed.tsx` |
+| Topic                    | File                                                                |
+| ------------------------ | ------------------------------------------------------------------- |
+| ISR pages                | `src/pages/index.tsx`, `src/pages/[slug].tsx`                       |
+| Shared prefetch          | `src/lib/prefetch-page-props.ts`                                    |
+| Revalidate interval      | `src/lib/isr-config.ts`                                             |
+| On-demand revalidation   | `src/pages/api/revalidate.ts`                                       |
+| Preview mode             | `src/pages/api/preview.ts`, `src/contentful-context.tsx`            |
+| Client cache policy      | `src/lib/gql-client.ts`                                             |
+| Hydration + live preview | `src/pages/_app.tsx`                                                |
+| Component data path      | `src/components/shared/component-resolver.tsx`                      |
+| Booking boundary         | `src/components/features/cliniko-booking/cliniko-booking-embed.tsx` |
