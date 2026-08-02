@@ -87,7 +87,7 @@ export const SITE_BUSINESS = {
 } as const;
 
 export const neighbouringSuburbsSentence = (): string => {
-  const suburbs = SITE_BUSINESS.neighbouringSuburbs;
+  const suburbs: readonly string[] = SITE_BUSINESS.neighbouringSuburbs;
   if (suburbs.length === 0) return '';
   if (suburbs.length === 1) return suburbs[0];
   if (suburbs.length === 2) return `${suburbs[0]} and ${suburbs[1]}`;
