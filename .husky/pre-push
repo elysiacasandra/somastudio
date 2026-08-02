@@ -1,4 +1,8 @@
-#!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
+# Prefer Node 22 (engines) over newer Homebrew defaults like Node 26
+if [ -x /opt/homebrew/opt/node@22/bin/node ]; then
+  export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
+elif [ -x /usr/local/opt/node@22/bin/node ]; then
+  export PATH="/usr/local/opt/node@22/bin:$PATH"
+fi
 
 yarn type-check && yarn lint-staged
