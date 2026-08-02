@@ -3,14 +3,19 @@ import { makeStyles } from '@mui/styles';
 import Image from 'next/image';
 
 import logoWhite from '@src/icons/logo-white.png';
+import {
+  mapsPlaceUrl,
+  neighbouringSuburbsSentence,
+  SITE_BUSINESS,
+} from '@src/lib/seo/site-business';
 import { CONTAINER_WIDTH, somaColors } from '@src/theme';
 
 /**
  * INTERVIEW: Code-owned footer — not Contentful-driven. Prevents editors breaking contact/hours/address.
  * locationContactColumn uses display:contents on mobile so Location/Contact get equal section spacing.
  */
-const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=Soma+Studio&query_place_id=ChIJX4bF4C9F1moRbt24i5kRlEs';
+const MAPS_URL = mapsPlaceUrl();
+const AREAS_SERVED = neighbouringSuburbsSentence();
 
 const useStyles = makeStyles((theme: Theme) => ({
   footer: {
@@ -133,7 +138,8 @@ export const Footer = () => {
                 rel="noopener noreferrer"
                 className={classes.addressLink}
               >
-                6 Plenty Rd, Preston VIC 3072,
+                {SITE_BUSINESS.streetAddress}, {SITE_BUSINESS.addressLocality}{' '}
+                {SITE_BUSINESS.addressRegion} {SITE_BUSINESS.postalCode},
                 <br />
                 Australia
               </a>

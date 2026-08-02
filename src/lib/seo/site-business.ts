@@ -7,7 +7,7 @@ export const SITE_BUSINESS = {
   name: 'Soma Studio',
   legalName: 'Soma Studio',
   description:
-    'Osteopathy, Remedial Massage, and Relaxation Massage in Preston, Melbourne. Clinical care in a calm wellness studio.',
+    'Osteopathy, Remedial Massage, and Relaxation Massage in Preston, Melbourne. Convenient for Northcote, Thornbury, Reservoir, Coburg, Brunswick, Fairfield, Heidelberg, and nearby northern suburbs.',
   urlEnvKey: 'NEXT_PUBLIC_BASE_URL',
   email: 'info@somastudio.au',
   telephoneDisplay: '0456 918 429',
@@ -23,6 +23,7 @@ export const SITE_BUSINESS = {
   longitude: 145.0049,
   instagramUrl: 'https://www.instagram.com/somastudio.au/',
   priceRange: '$$',
+  /** Catchment suburbs for LocalBusiness / Service schema + on-page local SEO. */
   areaServed: [
     'Preston',
     'Melbourne',
@@ -31,6 +32,29 @@ export const SITE_BUSINESS = {
     'Reservoir',
     'Coburg',
     'Brunswick',
+    'Brunswick East',
+    'Fairfield',
+    'Alphington',
+    'Clifton Hill',
+    'Heidelberg',
+    'Heidelberg West',
+    'Ivanhoe',
+    'Kingsbury',
+    'Bundoora',
+    'Bellfield',
+    'Pascoe Vale',
+    'Pascoe Vale South',
+  ],
+  /** Neighbours listed in visible copy (excludes Preston + Melbourne metro label). */
+  neighbouringSuburbs: [
+    'Northcote',
+    'Thornbury',
+    'Reservoir',
+    'Coburg',
+    'Brunswick',
+    'Fairfield',
+    'Heidelberg',
+    'Ivanhoe',
   ],
   openingHours: [
     {
@@ -45,21 +69,30 @@ export const SITE_BUSINESS = {
       name: 'Osteopathy',
       path: '/osteopathy',
       description:
-        'Hands-on osteopathy in Preston for pain relief, movement, and recovery across Melbourne’s north.',
+        'Hands-on osteopathy in Preston for pain relief, movement, and recovery — welcoming patients from Northcote, Thornbury, Reservoir, Coburg, and Melbourne’s north.',
     },
     {
       name: 'Remedial Massage',
       path: '/massage',
       description:
-        'Targeted remedial massage in Preston, Melbourne for restriction, recovery, and ease of movement.',
+        'Targeted remedial massage in Preston for restriction, recovery, and ease of movement, convenient for Thornbury, Northcote, Reservoir, and nearby suburbs.',
     },
     {
       name: 'Relaxation Massage',
       path: '/massage',
-      description: 'Restorative relaxation massage in a calm Preston wellness studio.',
+      description:
+        'Restorative relaxation massage in a calm Preston wellness studio, easy to reach from Coburg, Brunswick, Fairfield, and surrounding suburbs.',
     },
   ],
 } as const;
+
+export const neighbouringSuburbsSentence = (): string => {
+  const suburbs = SITE_BUSINESS.neighbouringSuburbs;
+  if (suburbs.length === 0) return '';
+  if (suburbs.length === 1) return suburbs[0];
+  if (suburbs.length === 2) return `${suburbs[0]} and ${suburbs[1]}`;
+  return `${suburbs.slice(0, -1).join(', ')}, and ${suburbs[suburbs.length - 1]}`;
+};
 
 export const mapsPlaceUrl = () =>
   `https://www.google.com/maps/search/?api=1&query=Soma+Studio&query_place_id=${SITE_BUSINESS.googlePlaceId}`;

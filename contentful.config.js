@@ -10,7 +10,7 @@ module.exports = {
   meta: {
     title: 'Soma Studio | Osteopath & Massage Preston Melbourne',
     description:
-      'Osteopathy, Remedial Massage and Relaxation Massage in Preston, Melbourne. Book online or visit Soma Studio at 6 Plenty Rd.',
+      'Osteopathy, Remedial Massage and Relaxation Massage in Preston — convenient for Northcote, Thornbury, Reservoir, Coburg and Brunswick. Book online at 6 Plenty Rd.',
     url,
     // Fallback OG image when a page has no CMS seo.image (per-page meta overrides in ctf-page-gql.tsx)
     image: `${url}/apple-touch-icon.png`,

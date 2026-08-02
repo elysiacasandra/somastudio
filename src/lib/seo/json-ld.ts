@@ -67,10 +67,10 @@ export const buildLocalBusinessJsonLd = (): JsonLd => {
         name: service.name,
         description: service.description,
         url: absoluteUrl(service.path),
-        areaServed: {
+        areaServed: SITE_BUSINESS.areaServed.map(name => ({
           '@type': 'City',
-          name: 'Preston',
-        },
+          name,
+        })),
         provider: {
           '@id': `${url}#business`,
         },
@@ -142,9 +142,9 @@ export const buildServiceJsonLd = (input: {
   provider: {
     '@id': `${absoluteUrl('/')}#business`,
   },
-  areaServed: [
-    { '@type': 'City', name: 'Preston' },
-    { '@type': 'City', name: 'Melbourne' },
-  ],
+  areaServed: SITE_BUSINESS.areaServed.map(name => ({
+    '@type': 'City',
+    name,
+  })),
   serviceType: input.name,
 });
