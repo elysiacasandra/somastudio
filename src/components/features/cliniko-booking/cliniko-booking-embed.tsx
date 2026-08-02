@@ -6,9 +6,16 @@ import { CONTAINER_WIDTH } from '@src/theme';
 
 export const BOOKING_PAGE_SLUG = 'booking';
 
-const CLINIKO_EMBED_ID = 'cliniko-93751469';
-const CLINIKO_BOOKING_URL = 'https://soma-studio.au5.cliniko.com/bookings?embedded=true';
-const CLINIKO_INITIAL_HEIGHT = 1000;
+export interface ClinikoBookingEmbedProps {
+  embedUrl?: string | null;
+  embedId?: string | null;
+  initialHeight?: number | null;
+  title?: string | null;
+}
+
+const DEFAULT_EMBED_ID = 'cliniko-93751469';
+const DEFAULT_BOOKING_URL = 'https://soma-studio.au5.cliniko.com/bookings?embedded=true';
+const DEFAULT_INITIAL_HEIGHT = 1000;
 
 const useStyles = makeStyles((theme: Theme) => ({
   root: {
@@ -31,7 +38,6 @@ const useStyles = makeStyles((theme: Theme) => ({
   iframe: {
     border: 0,
     display: 'block',
-    height: `${CLINIKO_INITIAL_HEIGHT}px`,
     pointerEvents: 'auto',
     width: '100%',
   },
@@ -42,9 +48,18 @@ const useStyles = makeStyles((theme: Theme) => ({
  * Client-only iframe; postMessage resize avoids scroll traps but can cause CLS when height changes.
  * Failure mode: Cliniko outage affects booking only — rest of site remains SSR-served.
  */
-export const ClinikoBookingEmbed = () => {
+export const ClinikoBookingEmbed = ({
+  embedUrl,
+  embedId,
+  initialHeight,
+  title,
+}: ClinikoBookingEmbedProps = {}) => {
   const classes = useStyles();
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const resolvedEmbedUrl = embedUrl || DEFAULT_BOOKING_URL;
+  const resolvedEmbedId = embedId || DEFAULT_EMBED_ID;
+  const resolvedHeight = initialHeight ?? DEFAULT_INITIAL_HEIGHT;
+  const resolvedTitle = title || 'Book an appointment with Soma Studio';
 
   useEffect(() => {
     const handleIFrameMessage = (e: MessageEvent) => {
@@ -68,14 +83,15 @@ export const ClinikoBookingEmbed = () => {
   }, []);
 
   return (
-    <section className={classes.root} aria-label="Book an appointment">
+    <section className={classes.root} aria-label={resolvedTitle}>
       <div className={classes.inner}>
         <iframe
           ref={iframeRef}
-          id={CLINIKO_EMBED_ID}
-          src={CLINIKO_BOOKING_URL}
-          title="Book an appointment with Soma Studio"
+          id={resolvedEmbedId}
+          src={resolvedEmbedUrl}
+          title={resolvedTitle}
           className={classes.iframe}
+          style={{ height: `${resolvedHeight}px` }}
           scrolling="auto"
         />
       </div>

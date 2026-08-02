@@ -13,9 +13,6 @@ export default class CustomDocument extends Document {
     return (
       <Html lang="en" dir="ltr">
         <Head>
-          {/* INTERVIEW: SEO — pre-launch lockdown. Remove at go-live; per-page robots still set in ctf-page-gql.tsx. */}
-          <meta name="robots" content="noindex, nofollow" />
-
           <meta charSet="utf-8" />
           {/* PWA primary color */}
           <meta name="theme-color" content={somaTheme.palette.primary.main} />

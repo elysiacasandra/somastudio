@@ -1,15 +1,225 @@
-fragment PageTopSectionFields on PageTopSectionItem {
+fragment SeoMetadataFields on SeoMetadata {
   __typename
+  sys {
+    id
+  }
+  title
+  description
+  image {
+    ...AssetFields
+  }
+  noIndex
+  noFollow
+  canonicalUrl
 }
 
-fragment PageContentFields on PagePageContent {
+fragment HeroSectionFields on HeroSection {
   __typename
+  sys {
+    id
+  }
+  internalName
+  eyebrow
+  headline
+  subheadline
+  backgroundImage {
+    ...AssetFields
+  }
+  ctaLabel
+  ctaUrl
+  secondaryCtaLabel
+  secondaryCtaUrl
+  textAlignment
 }
 
-fragment PageExtraSectionItemFields on PageExtraSectionItem {
+fragment RichTextSectionFields on RichTextSection {
   __typename
+  sys {
+    id
+  }
+  internalName
+  headline
+  richTextBody: body {
+    json
+  }
 }
 
+fragment CtaSectionFields on CtaSection {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  headline
+  ctaBody: body
+  primaryCtaLabel
+  primaryCtaUrl
+  secondaryCtaLabel
+  secondaryCtaUrl
+  variant
+}
+
+fragment FaqItemFields on FaqItem {
+  __typename
+  sys {
+    id
+  }
+  question
+  answer {
+    json
+  }
+}
+
+fragment FaqSectionFields on FaqSection {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  headline
+  intro
+  itemsCollection(limit: 50) {
+    items {
+      ...FaqItemFields
+    }
+  }
+}
+
+fragment ClinikoEmbedFields on ClinikoEmbed {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  title
+  embedUrl
+  embedId
+  initialHeight
+  introText
+}
+
+fragment TestimonialFields on Testimonial {
+  __typename
+  sys {
+    id
+  }
+  authorName
+  quote
+  rating
+  source
+  googleReviewUrl
+}
+
+fragment TestimonialsSectionFields on TestimonialsSection {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  headline
+  subheadline
+  googlePlaceId
+  googleReviewsUrl
+  showGoogleWidget
+  maxReviews
+  testimonialsCollection(limit: 20) {
+    items {
+      ...TestimonialFields
+    }
+  }
+}
+
+fragment PageProductSectionFields on Product {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  name
+  slug
+  shortDescription
+  description {
+    json
+  }
+  price
+  currency
+  image {
+    ...AssetFields
+  }
+  purchaseUrl
+  isActive
+}
+
+fragment TeamMemberFields on TeamMember {
+  __typename
+  sys {
+    id
+  }
+  name
+  role
+  description
+  headshot {
+    ...AssetFields
+  }
+}
+
+fragment TeamSectionFields on TeamSection {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  headline
+  intro
+  membersCollection(limit: 4) {
+    items {
+      ...TeamMemberFields
+    }
+  }
+}
+
+fragment InstagramSectionFields on InstagramSection {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  headline
+  intro
+  profileUrl
+  profileCtaLabel
+  postUrls
+}
+
+fragment FeatureItemFields on FeatureItem {
+  __typename
+  sys {
+    id
+  }
+  name
+  category
+  description
+  image {
+    ...AssetFields
+  }
+}
+
+fragment FeatureSectionFields on FeatureSection {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  headline
+  intro
+  highlight
+  footnote
+  itemsCollection(limit: 9) {
+    items {
+      ...FeatureItemFields
+    }
+  }
+}
 
 fragment CtfPageFields on Page {
   __typename
@@ -17,46 +227,42 @@ fragment CtfPageFields on Page {
     id
   }
   pageName
-  internalName: pageName
   slug
   seo {
-    title
-    description
-    image {
-      ...AssetFields
-    }
-    noIndex
-    noFollow
+    ...SeoMetadataFields
   }
-  topSectionCollection(limit: 20) {
+  sectionsCollection(limit: 20) {
     items {
-      ... on Entry {
-        __typename
-        sys {
-          id
-        }
+      ... on HeroSection {
+        ...HeroSectionFields
       }
-      ...PageTopSectionFields
-    }
-  }
-  pageContent {
-    ... on Entry {
-      __typename
-      sys {
-        id
+      ... on RichTextSection {
+        ...RichTextSectionFields
       }
-    }
-    ...PageContentFields
-  }
-  extraSectionCollection(limit: 20) {
-    items {
-      ... on Entry {
-        __typename
-        sys {
-          id
-        }
+      ... on CtaSection {
+        ...CtaSectionFields
       }
-      ...PageExtraSectionItemFields
+      ... on FaqSection {
+        ...FaqSectionFields
+      }
+      ... on ClinikoEmbed {
+        ...ClinikoEmbedFields
+      }
+      ... on TestimonialsSection {
+        ...TestimonialsSectionFields
+      }
+      ... on Product {
+        ...PageProductSectionFields
+      }
+      ... on TeamSection {
+        ...TeamSectionFields
+      }
+      ... on InstagramSection {
+        ...InstagramSectionFields
+      }
+      ... on FeatureSection {
+        ...FeatureSectionFields
+      }
     }
   }
 }

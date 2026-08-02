@@ -1,25 +1,55 @@
-fragment NavigationFields on NavigationMenuCollection {
+fragment NavItemChildFields on NavItem {
+  __typename
+  sys {
+    id
+  }
+  label
+  externalUrl
+  openInNewTab
+  style
+  page {
+    slug
+    pageName
+  }
+}
+
+fragment NavItemFields on NavItem {
+  __typename
+  sys {
+    id
+  }
+  label
+  externalUrl
+  openInNewTab
+  style
+  page {
+    slug
+    pageName
+  }
+  childrenCollection(limit: 20) {
+    items {
+      ...NavItemChildFields
+    }
+  }
+}
+
+fragment NavigationFields on NavigationCollection {
   items {
-    menuItemsCollection {
+    __typename
+    sys {
+      id
+    }
+    internalName
+    itemsCollection(limit: 20) {
       items {
-        __typename
-        sys {
-          id
-        }
-        groupName
-        link: groupLink {
-          ...PageLinkFields
-        }
-        children: featuredPagesCollection {
-          ...MenuGroupFields
-        }
+        ...NavItemFields
       }
     }
   }
 }
 
 query CtfNavigation($locale: String, $preview: Boolean) {
-  navigationMenuCollection(locale: $locale, preview: $preview, limit: 1) {
+  navigationCollection(locale: $locale, preview: $preview, limit: 1) {
     ...NavigationFields
   }
 }

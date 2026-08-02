@@ -1,9 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "NEXT_PUBLIC_BASE_URL=\"${NEXT_PUBLIC_BASE_URL:-https://$VERCEL_URL}\" yarn build",
+  "buildCommand": "NEXT_PUBLIC_BASE_URL=\"${NEXT_PUBLIC_BASE_URL:-https://somastudio.au}\" yarn build",
   "installCommand": "yarn install",
   "env": {
-    "REVALIDATE_SECONDS": "60"
+    "REVALIDATE_SECONDS": "60",
+    "NEXT_PUBLIC_BASE_URL": "https://somastudio.au"
   }
 }

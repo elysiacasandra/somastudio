@@ -23,10 +23,24 @@ export const config: CodegenConfig = {
     },
     './src/lib/__generated/graphql.types.ts': {
       plugins: ['typescript', 'typescript-operations'],
-      documents: ['./src/**/*.graphql'],
+      documents: [
+        './src/components/features/ctf-components/ctf-page/**/*.graphql',
+        './src/components/features/ctf-components/ctf-navigation/**/*.graphql',
+        './src/components/features/page-link/**/*.graphql',
+        './src/components/features/ctf-components/ctf-asset/**/*.graphql',
+        './src/components/features/ctf-components/ctf-richtext/**/*.graphql',
+        './src/lib/shared-fragments/ctf-componentMap.graphql',
+      ],
     },
     './src/': {
-      documents: ['./src/**/*.graphql'],
+      documents: [
+        './src/components/features/ctf-components/ctf-page/**/*.graphql',
+        './src/components/features/ctf-components/ctf-navigation/**/*.graphql',
+        './src/components/features/page-link/**/*.graphql',
+        './src/components/features/ctf-components/ctf-asset/**/*.graphql',
+        './src/components/features/ctf-components/ctf-richtext/**/*.graphql',
+        './src/lib/shared-fragments/ctf-componentMap.graphql',
+      ],
       preset: 'near-operation-file',
       presetConfig: {
         extension: '.generated.ts',

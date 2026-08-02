@@ -1,6 +1,8 @@
 /**
  * INTERVIEW: Production security — HSTS, MIME sniffing, referrer policy on all routes.
- * CSP is frame-ancestors only so Contentful editor can iframe the site for live preview.
+ * CSP frame-ancestors allows Contentful to iframe the site for Live Preview.
+ * Do not set X-Frame-Options: SAMEORIGIN/DENY — it blocks Contentful’s preview pane
+ * even when frame-ancestors allows app.contentful.com.
  * Full script-src CSP would block Cliniko embed + Google Fonts without careful allowlists.
  */
 const securityHeaders = [
@@ -11,10 +13,6 @@ const securityHeaders = [
   {
     key: 'Strict-Transport-Security',
     value: 'max-age=63072000; includeSubDomains; preload',
-  },
-  {
-    key: 'X-Frame-Options',
-    value: 'SAMEORIGIN',
   },
   {
     key: 'Content-Security-Policy',

@@ -10,7 +10,7 @@ import { CONTAINER_WIDTH, somaColors } from '@src/theme';
  * locationContactColumn uses display:contents on mobile so Location/Contact get equal section spacing.
  */
 const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=6+Plenty+Rd,+Preston+VIC+3072,+Australia';
+  'https://www.google.com/maps/search/?api=1&query=Soma+Studio&query_place_id=ChIJX4bF4C9F1moRbt24i5kRlEs';
 
 const useStyles = makeStyles((theme: Theme) => ({
   footer: {
@@ -131,7 +131,8 @@ export const Footer = () => {
                 href={MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={classes.addressLink}>
+                className={classes.addressLink}
+              >
                 6 Plenty Rd, Preston VIC 3072,
                 <br />
                 Australia

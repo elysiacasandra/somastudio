@@ -4,7 +4,7 @@
   "private": true,
   "version": "0.0.1",
   "engines": {
-    "node": ">=18",
+    "node": "22.x",
     "npm": "Please use Yarn"
   },
   "scripts": {
@@ -21,7 +21,8 @@
     "lint-fix": "yarn lint --fix",
     "graphql-codegen:generate": "graphql-codegen -r dotenv/config --config codegen.ts",
     "graphql-codegen:watch": "graphql-codegen --watch -r dotenv/config --config codegen.ts",
-    "setup": "./bin/setup.sh"
+    "setup": "./bin/setup.sh",
+    "setup:live-preview": "node scripts/setup-live-preview.mjs"
   },
   "lint-staged": {
     "src/**/*.{js,jsx,ts,tsx}": [
@@ -47,6 +48,7 @@
     "clsx": "2.1.1",
     "dotenv": "17.2.3",
     "graphql": "16.12.0",
+    "hls.js": "1.6.13",
     "intersection-observer": "0.12.2",
     "lodash": "4.18.1",
     "next": "15.5.18",

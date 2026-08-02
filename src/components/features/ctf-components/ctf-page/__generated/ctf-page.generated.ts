@@ -4,125 +4,106 @@ import { AssetFieldsFragment } from '../../ctf-asset/__generated/ctf-asset.gener
 import { AssetFieldsFragmentDoc } from '../../ctf-asset/__generated/ctf-asset.generated';
 import { useQuery, UseQueryOptions } from '@tanstack/react-query';
 import { customFetcher } from '@src/lib/fetchConfig';
-export type PageTopSectionFields_ComponentCta_Fragment = { __typename: 'ComponentCta' };
+export type SeoMetadataFieldsFragment = { __typename: 'SeoMetadata', title?: string | null, description?: string | null, noIndex?: boolean | null, noFollow?: boolean | null, canonicalUrl?: string | null, sys: { __typename?: 'Sys', id: string }, image?: (
+    { __typename?: 'Asset' }
+    & AssetFieldsFragment
+  ) | null };
 
-export type PageTopSectionFields_ComponentDuplex_Fragment = { __typename: 'ComponentDuplex' };
+export type HeroSectionFieldsFragment = { __typename: 'HeroSection', internalName?: string | null, eyebrow?: string | null, headline?: string | null, subheadline?: string | null, ctaLabel?: string | null, ctaUrl?: string | null, secondaryCtaLabel?: string | null, secondaryCtaUrl?: string | null, textAlignment?: string | null, sys: { __typename?: 'Sys', id: string }, backgroundImage?: (
+    { __typename?: 'Asset' }
+    & AssetFieldsFragment
+  ) | null };
 
-export type PageTopSectionFields_ComponentHeroBanner_Fragment = { __typename: 'ComponentHeroBanner' };
+export type RichTextSectionFieldsFragment = { __typename: 'RichTextSection', internalName?: string | null, headline?: string | null, sys: { __typename?: 'Sys', id: string }, richTextBody?: { __typename?: 'RichTextSectionBody', json: any } | null };
 
-export type PageTopSectionFields_ComponentInfoBlock_Fragment = { __typename: 'ComponentInfoBlock' };
+export type CtaSectionFieldsFragment = { __typename: 'CtaSection', internalName?: string | null, headline?: string | null, primaryCtaLabel?: string | null, primaryCtaUrl?: string | null, secondaryCtaLabel?: string | null, secondaryCtaUrl?: string | null, variant?: string | null, ctaBody?: string | null, sys: { __typename?: 'Sys', id: string } };
 
-export type PageTopSectionFields_ComponentQuote_Fragment = { __typename: 'ComponentQuote' };
+export type FaqItemFieldsFragment = { __typename: 'FaqItem', question?: string | null, sys: { __typename?: 'Sys', id: string }, answer?: { __typename?: 'FaqItemAnswer', json: any } | null };
 
-export type PageTopSectionFields_ComponentTextBlock_Fragment = { __typename: 'ComponentTextBlock' };
+export type FaqSectionFieldsFragment = { __typename: 'FaqSection', internalName?: string | null, headline?: string | null, intro?: string | null, sys: { __typename?: 'Sys', id: string }, itemsCollection?: { __typename?: 'FaqSectionItemsCollection', items: Array<(
+      { __typename?: 'FaqItem' }
+      & FaqItemFieldsFragment
+    ) | null> } | null };
 
-export type PageTopSectionFieldsFragment =
-  | PageTopSectionFields_ComponentCta_Fragment
-  | PageTopSectionFields_ComponentDuplex_Fragment
-  | PageTopSectionFields_ComponentHeroBanner_Fragment
-  | PageTopSectionFields_ComponentInfoBlock_Fragment
-  | PageTopSectionFields_ComponentQuote_Fragment
-  | PageTopSectionFields_ComponentTextBlock_Fragment
-;
+export type ClinikoEmbedFieldsFragment = { __typename: 'ClinikoEmbed', internalName?: string | null, title?: string | null, embedUrl?: string | null, embedId?: string | null, initialHeight?: number | null, introText?: string | null, sys: { __typename?: 'Sys', id: string } };
 
-export type PageContentFields_ComponentProductTable_Fragment = { __typename: 'ComponentProductTable' };
+export type TestimonialFieldsFragment = { __typename: 'Testimonial', authorName?: string | null, quote?: string | null, rating?: number | null, source?: string | null, googleReviewUrl?: string | null, sys: { __typename?: 'Sys', id: string } };
 
-export type PageContentFields_TopicBusinessInfo_Fragment = { __typename: 'TopicBusinessInfo' };
+export type TestimonialsSectionFieldsFragment = { __typename: 'TestimonialsSection', internalName?: string | null, headline?: string | null, subheadline?: string | null, googlePlaceId?: string | null, googleReviewsUrl?: string | null, showGoogleWidget?: boolean | null, maxReviews?: number | null, sys: { __typename?: 'Sys', id: string }, testimonialsCollection?: { __typename?: 'TestimonialsSectionTestimonialsCollection', items: Array<(
+      { __typename?: 'Testimonial' }
+      & TestimonialFieldsFragment
+    ) | null> } | null };
 
-export type PageContentFields_TopicProduct_Fragment = { __typename: 'TopicProduct' };
+export type PageProductSectionFieldsFragment = { __typename: 'Product', internalName?: string | null, name?: string | null, slug?: string | null, shortDescription?: string | null, price?: number | null, currency?: string | null, purchaseUrl?: string | null, isActive?: boolean | null, sys: { __typename?: 'Sys', id: string }, description?: { __typename?: 'ProductDescription', json: any } | null, image?: (
+    { __typename?: 'Asset' }
+    & AssetFieldsFragment
+  ) | null };
 
-export type PageContentFieldsFragment =
-  | PageContentFields_ComponentProductTable_Fragment
-  | PageContentFields_TopicBusinessInfo_Fragment
-  | PageContentFields_TopicProduct_Fragment
-;
+export type TeamMemberFieldsFragment = { __typename: 'TeamMember', name?: string | null, role?: string | null, description?: string | null, sys: { __typename?: 'Sys', id: string }, headshot?: (
+    { __typename?: 'Asset' }
+    & AssetFieldsFragment
+  ) | null };
 
-export type PageExtraSectionItemFields_ComponentCta_Fragment = { __typename: 'ComponentCta' };
+export type TeamSectionFieldsFragment = { __typename: 'TeamSection', internalName?: string | null, headline?: string | null, intro?: string | null, sys: { __typename?: 'Sys', id: string }, membersCollection?: { __typename?: 'TeamSectionMembersCollection', items: Array<(
+      { __typename?: 'TeamMember' }
+      & TeamMemberFieldsFragment
+    ) | null> } | null };
 
-export type PageExtraSectionItemFields_ComponentDuplex_Fragment = { __typename: 'ComponentDuplex' };
+export type InstagramSectionFieldsFragment = { __typename: 'InstagramSection', internalName?: string | null, headline?: string | null, intro?: string | null, profileUrl?: string | null, profileCtaLabel?: string | null, postUrls?: Array<string | null> | null, sys: { __typename?: 'Sys', id: string } };
 
-export type PageExtraSectionItemFields_ComponentHeroBanner_Fragment = { __typename: 'ComponentHeroBanner' };
+export type FeatureItemFieldsFragment = { __typename: 'FeatureItem', name?: string | null, category?: string | null, description?: string | null, sys: { __typename?: 'Sys', id: string }, image?: (
+    { __typename?: 'Asset' }
+    & AssetFieldsFragment
+  ) | null };
 
-export type PageExtraSectionItemFields_ComponentInfoBlock_Fragment = { __typename: 'ComponentInfoBlock' };
+export type FeatureSectionFieldsFragment = { __typename: 'FeatureSection', internalName?: string | null, headline?: string | null, intro?: string | null, highlight?: string | null, footnote?: string | null, sys: { __typename?: 'Sys', id: string }, itemsCollection?: { __typename?: 'FeatureSectionItemsCollection', items: Array<(
+      { __typename?: 'FeatureItem' }
+      & FeatureItemFieldsFragment
+    ) | null> } | null };
 
-export type PageExtraSectionItemFields_ComponentQuote_Fragment = { __typename: 'ComponentQuote' };
-
-export type PageExtraSectionItemFields_ComponentTextBlock_Fragment = { __typename: 'ComponentTextBlock' };
-
-export type PageExtraSectionItemFieldsFragment =
-  | PageExtraSectionItemFields_ComponentCta_Fragment
-  | PageExtraSectionItemFields_ComponentDuplex_Fragment
-  | PageExtraSectionItemFields_ComponentHeroBanner_Fragment
-  | PageExtraSectionItemFields_ComponentInfoBlock_Fragment
-  | PageExtraSectionItemFields_ComponentQuote_Fragment
-  | PageExtraSectionItemFields_ComponentTextBlock_Fragment
-;
-
-export type CtfPageFieldsFragment = { __typename: 'Page', pageName?: string | null, slug?: string | null, internalName?: string | null, sys: { __typename?: 'Sys', id: string }, seo?: { __typename?: 'Seo', title?: string | null, description?: string | null, noIndex?: boolean | null, noFollow?: boolean | null, image?: (
-      { __typename?: 'Asset' }
-      & AssetFieldsFragment
-    ) | null } | null, topSectionCollection?: { __typename?: 'PageTopSectionCollection', items: Array<
+export type CtfPageFieldsFragment = { __typename: 'Page', pageName?: string | null, slug?: string | null, sys: { __typename?: 'Sys', id: string }, seo?: (
+    { __typename?: 'SeoMetadata' }
+    & SeoMetadataFieldsFragment
+  ) | null, sectionsCollection?: { __typename?: 'PageSectionsCollection', items: Array<
       | (
-        { __typename: 'ComponentCta', sys: { __typename?: 'Sys', id: string } }
-        & PageTopSectionFields_ComponentCta_Fragment
+        { __typename?: 'ClinikoEmbed' }
+        & ClinikoEmbedFieldsFragment
       )
       | (
-        { __typename: 'ComponentDuplex', sys: { __typename?: 'Sys', id: string } }
-        & PageTopSectionFields_ComponentDuplex_Fragment
+        { __typename?: 'CtaSection' }
+        & CtaSectionFieldsFragment
       )
       | (
-        { __typename: 'ComponentHeroBanner', sys: { __typename?: 'Sys', id: string } }
-        & PageTopSectionFields_ComponentHeroBanner_Fragment
+        { __typename?: 'FaqSection' }
+        & FaqSectionFieldsFragment
       )
       | (
-        { __typename: 'ComponentInfoBlock', sys: { __typename?: 'Sys', id: string } }
-        & PageTopSectionFields_ComponentInfoBlock_Fragment
+        { __typename?: 'FeatureSection' }
+        & FeatureSectionFieldsFragment
       )
       | (
-        { __typename: 'ComponentQuote', sys: { __typename?: 'Sys', id: string } }
-        & PageTopSectionFields_ComponentQuote_Fragment
+        { __typename?: 'HeroSection' }
+        & HeroSectionFieldsFragment
       )
       | (
-        { __typename: 'ComponentTextBlock', sys: { __typename?: 'Sys', id: string } }
-        & PageTopSectionFields_ComponentTextBlock_Fragment
-      )
-     | null> } | null, pageContent?:
-    | (
-      { __typename: 'ComponentProductTable', sys: { __typename?: 'Sys', id: string } }
-      & PageContentFields_ComponentProductTable_Fragment
-    )
-    | (
-      { __typename: 'TopicBusinessInfo', sys: { __typename?: 'Sys', id: string } }
-      & PageContentFields_TopicBusinessInfo_Fragment
-    )
-    | (
-      { __typename: 'TopicProduct', sys: { __typename?: 'Sys', id: string } }
-      & PageContentFields_TopicProduct_Fragment
-    )
-   | null, extraSectionCollection?: { __typename?: 'PageExtraSectionCollection', items: Array<
-      | (
-        { __typename: 'ComponentCta', sys: { __typename?: 'Sys', id: string } }
-        & PageExtraSectionItemFields_ComponentCta_Fragment
+        { __typename?: 'InstagramSection' }
+        & InstagramSectionFieldsFragment
       )
       | (
-        { __typename: 'ComponentDuplex', sys: { __typename?: 'Sys', id: string } }
-        & PageExtraSectionItemFields_ComponentDuplex_Fragment
+        { __typename?: 'Product' }
+        & PageProductSectionFieldsFragment
       )
       | (
-        { __typename: 'ComponentHeroBanner', sys: { __typename?: 'Sys', id: string } }
-        & PageExtraSectionItemFields_ComponentHeroBanner_Fragment
+        { __typename?: 'RichTextSection' }
+        & RichTextSectionFieldsFragment
       )
       | (
-        { __typename: 'ComponentInfoBlock', sys: { __typename?: 'Sys', id: string } }
-        & PageExtraSectionItemFields_ComponentInfoBlock_Fragment
+        { __typename?: 'TeamSection' }
+        & TeamSectionFieldsFragment
       )
       | (
-        { __typename: 'ComponentQuote', sys: { __typename?: 'Sys', id: string } }
-        & PageExtraSectionItemFields_ComponentQuote_Fragment
-      )
-      | (
-        { __typename: 'ComponentTextBlock', sys: { __typename?: 'Sys', id: string } }
-        & PageExtraSectionItemFields_ComponentTextBlock_Fragment
+        { __typename?: 'TestimonialsSection' }
+        & TestimonialsSectionFieldsFragment
       )
      | null> } | null };
 
@@ -139,19 +120,242 @@ export type CtfPageQuery = { __typename?: 'Query', pageCollection?: { __typename
     ) | null> } | null };
 
 
-export const PageTopSectionFieldsFragmentDoc = `
-    fragment PageTopSectionFields on PageTopSectionItem {
+export const SeoMetadataFieldsFragmentDoc = `
+    fragment SeoMetadataFields on SeoMetadata {
   __typename
+  sys {
+    id
+  }
+  title
+  description
+  image {
+    ...AssetFields
+  }
+  noIndex
+  noFollow
+  canonicalUrl
 }
     `;
-export const PageContentFieldsFragmentDoc = `
-    fragment PageContentFields on PagePageContent {
+export const HeroSectionFieldsFragmentDoc = `
+    fragment HeroSectionFields on HeroSection {
   __typename
+  sys {
+    id
+  }
+  internalName
+  eyebrow
+  headline
+  subheadline
+  backgroundImage {
+    ...AssetFields
+  }
+  ctaLabel
+  ctaUrl
+  secondaryCtaLabel
+  secondaryCtaUrl
+  textAlignment
 }
     `;
-export const PageExtraSectionItemFieldsFragmentDoc = `
-    fragment PageExtraSectionItemFields on PageExtraSectionItem {
+export const RichTextSectionFieldsFragmentDoc = `
+    fragment RichTextSectionFields on RichTextSection {
   __typename
+  sys {
+    id
+  }
+  internalName
+  headline
+  richTextBody: body {
+    json
+  }
+}
+    `;
+export const CtaSectionFieldsFragmentDoc = `
+    fragment CtaSectionFields on CtaSection {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  headline
+  ctaBody: body
+  primaryCtaLabel
+  primaryCtaUrl
+  secondaryCtaLabel
+  secondaryCtaUrl
+  variant
+}
+    `;
+export const FaqItemFieldsFragmentDoc = `
+    fragment FaqItemFields on FaqItem {
+  __typename
+  sys {
+    id
+  }
+  question
+  answer {
+    json
+  }
+}
+    `;
+export const FaqSectionFieldsFragmentDoc = `
+    fragment FaqSectionFields on FaqSection {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  headline
+  intro
+  itemsCollection(limit: 50) {
+    items {
+      ...FaqItemFields
+    }
+  }
+}
+    `;
+export const ClinikoEmbedFieldsFragmentDoc = `
+    fragment ClinikoEmbedFields on ClinikoEmbed {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  title
+  embedUrl
+  embedId
+  initialHeight
+  introText
+}
+    `;
+export const TestimonialFieldsFragmentDoc = `
+    fragment TestimonialFields on Testimonial {
+  __typename
+  sys {
+    id
+  }
+  authorName
+  quote
+  rating
+  source
+  googleReviewUrl
+}
+    `;
+export const TestimonialsSectionFieldsFragmentDoc = `
+    fragment TestimonialsSectionFields on TestimonialsSection {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  headline
+  subheadline
+  googlePlaceId
+  googleReviewsUrl
+  showGoogleWidget
+  maxReviews
+  testimonialsCollection(limit: 20) {
+    items {
+      ...TestimonialFields
+    }
+  }
+}
+    `;
+export const PageProductSectionFieldsFragmentDoc = `
+    fragment PageProductSectionFields on Product {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  name
+  slug
+  shortDescription
+  description {
+    json
+  }
+  price
+  currency
+  image {
+    ...AssetFields
+  }
+  purchaseUrl
+  isActive
+}
+    `;
+export const TeamMemberFieldsFragmentDoc = `
+    fragment TeamMemberFields on TeamMember {
+  __typename
+  sys {
+    id
+  }
+  name
+  role
+  description
+  headshot {
+    ...AssetFields
+  }
+}
+    `;
+export const TeamSectionFieldsFragmentDoc = `
+    fragment TeamSectionFields on TeamSection {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  headline
+  intro
+  membersCollection(limit: 4) {
+    items {
+      ...TeamMemberFields
+    }
+  }
+}
+    `;
+export const InstagramSectionFieldsFragmentDoc = `
+    fragment InstagramSectionFields on InstagramSection {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  headline
+  intro
+  profileUrl
+  profileCtaLabel
+  postUrls
+}
+    `;
+export const FeatureItemFieldsFragmentDoc = `
+    fragment FeatureItemFields on FeatureItem {
+  __typename
+  sys {
+    id
+  }
+  name
+  category
+  description
+  image {
+    ...AssetFields
+  }
+}
+    `;
+export const FeatureSectionFieldsFragmentDoc = `
+    fragment FeatureSectionFields on FeatureSection {
+  __typename
+  sys {
+    id
+  }
+  internalName
+  headline
+  intro
+  highlight
+  footnote
+  itemsCollection(limit: 9) {
+    items {
+      ...FeatureItemFields
+    }
+  }
 }
     `;
 export const CtfPageFieldsFragmentDoc = `
@@ -161,46 +365,42 @@ export const CtfPageFieldsFragmentDoc = `
     id
   }
   pageName
-  internalName: pageName
   slug
   seo {
-    title
-    description
-    image {
-      ...AssetFields
-    }
-    noIndex
-    noFollow
+    ...SeoMetadataFields
   }
-  topSectionCollection(limit: 20) {
+  sectionsCollection(limit: 20) {
     items {
-      ... on Entry {
-        __typename
-        sys {
-          id
-        }
+      ... on HeroSection {
+        ...HeroSectionFields
       }
-      ...PageTopSectionFields
-    }
-  }
-  pageContent {
-    ... on Entry {
-      __typename
-      sys {
-        id
+      ... on RichTextSection {
+        ...RichTextSectionFields
       }
-    }
-    ...PageContentFields
-  }
-  extraSectionCollection(limit: 20) {
-    items {
-      ... on Entry {
-        __typename
-        sys {
-          id
-        }
+      ... on CtaSection {
+        ...CtaSectionFields
       }
-      ...PageExtraSectionItemFields
+      ... on FaqSection {
+        ...FaqSectionFields
+      }
+      ... on ClinikoEmbed {
+        ...ClinikoEmbedFields
+      }
+      ... on TestimonialsSection {
+        ...TestimonialsSectionFields
+      }
+      ... on Product {
+        ...PageProductSectionFields
+      }
+      ... on TeamSection {
+        ...TeamSectionFields
+      }
+      ... on InstagramSection {
+        ...InstagramSectionFields
+      }
+      ... on FeatureSection {
+        ...FeatureSectionFields
+      }
     }
   }
 }
@@ -219,10 +419,22 @@ export const CtfPageDocument = `
   }
 }
     ${CtfPageFieldsFragmentDoc}
+${SeoMetadataFieldsFragmentDoc}
 ${AssetFieldsFragmentDoc}
-${PageTopSectionFieldsFragmentDoc}
-${PageContentFieldsFragmentDoc}
-${PageExtraSectionItemFieldsFragmentDoc}`;
+${HeroSectionFieldsFragmentDoc}
+${RichTextSectionFieldsFragmentDoc}
+${CtaSectionFieldsFragmentDoc}
+${FaqSectionFieldsFragmentDoc}
+${FaqItemFieldsFragmentDoc}
+${ClinikoEmbedFieldsFragmentDoc}
+${TestimonialsSectionFieldsFragmentDoc}
+${TestimonialFieldsFragmentDoc}
+${PageProductSectionFieldsFragmentDoc}
+${TeamSectionFieldsFragmentDoc}
+${TeamMemberFieldsFragmentDoc}
+${InstagramSectionFieldsFragmentDoc}
+${FeatureSectionFieldsFragmentDoc}
+${FeatureItemFieldsFragmentDoc}`;
 
 export const useCtfPageQuery = <
       TData = CtfPageQuery,

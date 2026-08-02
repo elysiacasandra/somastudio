@@ -13,9 +13,9 @@ export const CtfMobileMenuGql = props => {
     preview: previewActive,
   });
 
-  const navigationMenuCollection = useContentfulLiveUpdates(data?.navigationMenuCollection);
+  const navigationCollection = useContentfulLiveUpdates(data?.navigationCollection);
 
-  if (!navigationMenuCollection || isLoading) return null;
+  if (!navigationCollection || isLoading) return null;
 
-  return <CtfMobileMenu {...props} {...navigationMenuCollection} />;
+  return <CtfMobileMenu {...props} {...navigationCollection} />;
 };

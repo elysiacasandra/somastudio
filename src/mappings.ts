@@ -1,77 +1,59 @@
 import dynamic from 'next/dynamic';
 
 /**
- * INTERVIEW: Performance — each CMS component type is a separate JS chunk (next/dynamic).
- * Users only download code for components on the current page. Helps mobile parse time and LCP.
- * componentMap = presentational (data in props); componentGqlMap = fetches by id when needed.
+ * CMS section components — data is embedded in the page query (componentMap only).
  */
-const pageTopicMap = {
-  TopicProduct: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-product/ctf-product-gql').then(module => module.CtfProductGql),
-  ),
-  TopicBusinessInfo: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-business-info/ctf-business-info-gql').then(
-      module => module.CtfBusinessInfoGql,
-    ),
-  ),
-  ComponentProductTable: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-product-table/ctf-product-table-gql').then(
-      module => module.CtfProductTableGql,
-    ),
-  ),
-};
-
 export const componentMap = {
-  ComponentCta: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-cta/ctf-cta').then(module => module.CtfCta),
+  HeroSection: dynamic(() =>
+    import('@src/components/features/ctf-components/ctf-hero-section/ctf-hero-section').then(
+      module => module.CtfHeroSection,
+    ),
   ),
-  ComponentDuplex: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-duplex/ctf-duplex').then(module => module.CtfDuplex),
+  RichTextSection: dynamic(() =>
+    import('@src/components/features/ctf-components/ctf-rich-text-section/ctf-rich-text-section').then(
+      module => module.CtfRichTextSection,
+    ),
   ),
-  ComponentHeroBanner: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-hero-banner/ctf-hero-banner').then(module => module.CtfHeroBanner),
+  CtaSection: dynamic(() =>
+    import('@src/components/features/ctf-components/ctf-cta-section/ctf-cta-section').then(
+      module => module.CtfCtaSection,
+    ),
   ),
-  ComponentInfoBlock: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-info-block/ctf-info-block').then(module => module.CtfInfoBlock),
+  FaqSection: dynamic(() =>
+    import('@src/components/features/ctf-components/ctf-faq-section/ctf-faq-section').then(
+      module => module.CtfFaqSection,
+    ),
   ),
-  ComponentQuote: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-quote/ctf-quote').then(module => module.CtfQuote),
+  ClinikoEmbed: dynamic(() =>
+    import('@src/components/features/ctf-components/ctf-cliniko-embed/ctf-cliniko-embed').then(
+      module => module.CtfClinikoEmbed,
+    ),
   ),
-  ComponentTextBlock: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-text-block/ctf-text-block').then(module => module.CtfTextBlock),
+  TestimonialsSection: dynamic(() =>
+    import('@src/components/features/ctf-components/ctf-testimonials-section/ctf-testimonials-section').then(
+      module => module.CtfTestimonialsSection,
+    ),
   ),
-  TopicPerson: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-person/ctf-person').then(module => module.CtfPerson),
+  Product: dynamic(() =>
+    import('@src/components/features/ctf-components/ctf-section-product/ctf-section-product').then(
+      module => module.CtfSectionProduct,
+    ),
+  ),
+  TeamSection: dynamic(() =>
+    import('@src/components/features/ctf-components/ctf-team-section/ctf-team-section').then(
+      module => module.CtfTeamSection,
+    ),
+  ),
+  InstagramSection: dynamic(() =>
+    import('@src/components/features/ctf-components/ctf-instagram-section/ctf-instagram-section').then(
+      module => module.CtfInstagramSection,
+    ),
+  ),
+  FeatureSection: dynamic(() =>
+    import('@src/components/features/ctf-components/ctf-feature-section/ctf-feature-section').then(
+      module => module.CtfFeatureSection,
+    ),
   ),
 };
 
-export const componentGqlMap = {
-  ...pageTopicMap,
-  ComponentCta: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-cta/ctf-cta-gql').then(module => module.CtfCtaGql),
-  ),
-  ComponentDuplex: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-duplex/ctf-duplex-gql').then(module => module.CtfDuplexGql),
-  ),
-  ComponentHeroBanner: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-hero-banner/ctf-hero-banner-gql').then(
-      module => module.CtfHeroGql,
-    ),
-  ),
-  ComponentInfoBlock: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-info-block/ctf-info-block-gql').then(
-      module => module.CtfInfoBlockGql,
-    ),
-  ),
-  ComponentQuote: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-quote/ctf-quote-gql').then(module => module.CtfQuoteGql),
-  ),
-  ComponentTextBlock: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-text-block/ctf-text-block-gql').then(
-      module => module.CtfTextBlockGql,
-    ),
-  ),
-  TopicPerson: dynamic(() =>
-    import('@src/components/features/ctf-components/ctf-person/ctf-person-gql').then(module => module.CtfPersonGql),
-  ),
-};
+export const componentGqlMap = {};

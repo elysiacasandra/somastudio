@@ -2,8 +2,11 @@ import { useContentfulInspectorMode } from '@contentful/live-preview/react';
 import { Theme } from '@mui/material';
 import { makeStyles } from '@mui/styles';
 
-import { NavigationFieldsFragment } from './__generated/ctf-navigation.generated';
-import { getLinkDisplayText, getLinkHrefPrefix } from './utils';
+import {
+  NavigationFieldsFragment,
+  NavItemChildFieldsFragment,
+} from './__generated/ctf-navigation.generated';
+import { getNavItemHref, getNavItemLabel } from './utils';
 
 import { Link } from '@src/components/shared/link';
 import { somaColors } from '@src/theme';
@@ -82,38 +85,49 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
 }));
 
+const renderNavLink = (
+  item: NavItemChildFieldsFragment,
+  listClassName: string,
+  inspectorMode: ReturnType<typeof useContentfulInspectorMode>,
+) => {
+  const href = getNavItemHref(item);
+  const label = getNavItemLabel(item);
+  const isButton = item.style === 'button';
+
+  return (
+    <li
+      key={item.sys.id}
+      className={listClassName}
+      {...inspectorMode({
+        entryId: item.sys.id,
+        fieldId: 'label',
+      })}
+    >
+      <Link
+        href={href}
+        target={item.openInNewTab ? '_blank' : undefined}
+        isButton={isButton}
+        variant={isButton ? 'contained' : undefined}
+      >
+        {label}
+      </Link>
+    </li>
+  );
+};
+
 export const CtfNavigation = (props: NavigationFieldsFragment) => {
   const classes = useStyles();
   const inspectorMode = useContentfulInspectorMode();
 
   const navigationContent = props.items[0];
-
-  const renderNavigationLinks = (menuGroup, listClassName) => {
-    return menuGroup?.items?.map(menuItem => {
-      const href = getLinkHrefPrefix(menuItem);
-      const linkText = getLinkDisplayText(menuItem);
-
-      return (
-        <li
-          key={menuItem.sys.id}
-          className={listClassName}
-          {...inspectorMode({
-            entryId: menuItem.sys.id,
-            fieldId: 'pageName',
-          })}
-        >
-          <Link href={href}>{linkText}</Link>
-        </li>
-      );
-    });
-  };
+  const navItems = navigationContent?.itemsCollection?.items.filter(Boolean) ?? [];
 
   return (
     <>
-      {navigationContent?.menuItemsCollection?.items.length && (
+      {navItems.length > 0 && (
         <nav role="navigation">
           <ul className={classes.menu}>
-            {navigationContent.menuItemsCollection.items.map(
+            {navItems.map(
               menuItem =>
                 menuItem && (
                   <li
@@ -121,19 +135,39 @@ export const CtfNavigation = (props: NavigationFieldsFragment) => {
                     className={classes.menuItem}
                     {...inspectorMode({
                       entryId: menuItem.sys.id,
-                      fieldId: 'groupName',
+                      fieldId: 'label',
                     })}
                   >
-                    {!menuItem.link ? (
-                      menuItem.groupName
-                    ) : (
-                      <Link href={`/${menuItem.link.slug}`}>{menuItem.groupName}</Link>
-                    )}
-                    {!menuItem.link && menuItem.children && (
-                      <ul className={classes.submenu}>
-                        {renderNavigationLinks(menuItem.children, classes.submenuItem)}
-                      </ul>
-                    )}
+                    {(() => {
+                      const children = menuItem.childrenCollection?.items.filter(Boolean) ?? [];
+                      const href = getNavItemHref(menuItem);
+                      const label = getNavItemLabel(menuItem);
+                      const isButton = menuItem.style === 'button';
+
+                      if (children.length > 0) {
+                        return (
+                          <>
+                            <span>{label}</span>
+                            <ul className={classes.submenu}>
+                              {children.map(child =>
+                                renderNavLink(child!, classes.submenuItem, inspectorMode),
+                              )}
+                            </ul>
+                          </>
+                        );
+                      }
+
+                      return (
+                        <Link
+                          href={href}
+                          target={menuItem.openInNewTab ? '_blank' : undefined}
+                          isButton={isButton}
+                          variant={isButton ? 'contained' : undefined}
+                        >
+                          {label}
+                        </Link>
+                      );
+                    })()}
                   </li>
                 ),
             )}

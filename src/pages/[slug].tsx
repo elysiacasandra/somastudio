@@ -36,8 +36,15 @@ export const getStaticPaths: GetStaticPaths = async ({ locales }) => {
   };
 };
 
+/** Temporarily hidden until gift-card checkout (VaocherApp) is ready */
+const HIDDEN_PAGE_SLUGS = new Set(['gift-cards']);
+
 export const getStaticProps: GetStaticProps = async ({ locale, params, preview }) => {
   const slug = params?.slug as string;
+
+  if (!preview && HIDDEN_PAGE_SLUGS.has(slug)) {
+    return { notFound: true };
+  }
 
   try {
     const props = await prefetchPageProps({

@@ -26,9 +26,15 @@ export const fetchAllPageSlugs = async (locale?: string): Promise<string[]> => {
     { locale, preview: false },
   )();
 
+  /** Temporarily hidden until gift-card checkout (VaocherApp) is ready */
+  const HIDDEN_PAGE_SLUGS = new Set(['gift-cards']);
+
   return (
     data.pageCollection?.items
       .map(item => item?.slug)
-      .filter((slug): slug is string => typeof slug === 'string' && slug.length > 0) ?? []
+      .filter(
+        (slug): slug is string =>
+          typeof slug === 'string' && slug.length > 0 && !HIDDEN_PAGE_SLUGS.has(slug),
+      ) ?? []
   );
 };

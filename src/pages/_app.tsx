@@ -16,8 +16,8 @@ import nextI18nConfig from 'next-i18next.config';
 
 /**
  * INTERVIEW: Real-time / dynamic — not a static site.
- * ?preview=true enables Contentful Live Preview (inspector + live updates) for editors only.
- * Production traffic uses the delivery API; preview token never required for public users.
+ * Next.js Preview Mode (/api/preview) or ?preview=true enables Contentful Live Preview
+ * (inspector + live updates) for editors only. Production traffic uses the delivery API.
  */
 const LivePreviewProvider = ({ children }) => {
   const { previewActive, locale } = useContentfulContext();
@@ -27,6 +27,8 @@ const LivePreviewProvider = ({ children }) => {
       locale={locale}
       enableInspectorMode={previewActive}
       enableLiveUpdates={previewActive}
+      targetOrigin={['https://app.contentful.com', 'https://app.eu.contentful.com']}
+      debugMode={previewActive && process.env.NODE_ENV === 'development'}
     >
       {children}
     </ContentfulLivePreviewProvider>
@@ -80,6 +82,16 @@ const CustomApp = ({
         <meta key="og:image:width" property="og:image:width" content="1200" />
         <meta key="og:image:height" property="og:image:height" content="630" />
         <meta key="og:type" property="og:type" content="website" />
+        <meta key="og:site_name" property="og:site_name" content="Soma Studio" />
+        <meta key="og:locale" property="og:locale" content="en_AU" />
+        <meta key="twitter:card" name="twitter:card" content="summary_large_image" />
+        <meta key="twitter:title" name="twitter:title" content={contentfulConfig.meta.title} />
+        <meta
+          key="twitter:description"
+          name="twitter:description"
+          content={contentfulConfig.meta.description}
+        />
+        <meta key="twitter:image" name="twitter:image" content={contentfulConfig.meta.image} />
       </Head>
 
       <ContentfulContentProvider router={router}>

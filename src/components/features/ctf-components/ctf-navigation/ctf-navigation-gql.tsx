@@ -13,9 +13,9 @@ export const CtfNavigationGql = () => {
     preview: previewActive,
   });
 
-  const navigationMenuCollection = useContentfulLiveUpdates(data?.navigationMenuCollection);
+  const navigationCollection = useContentfulLiveUpdates(data?.navigationCollection);
 
-  if (!navigationMenuCollection || isLoading) return null;
+  if (!navigationCollection || isLoading) return null;
 
-  return <CtfNavigation {...navigationMenuCollection} />;
+  return <CtfNavigation {...navigationCollection} />;
 };

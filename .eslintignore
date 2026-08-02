@@ -1,2 +1,16 @@
 scripts/**/*.js
 src/**/__generated
+src/components/features/ctf-components/ctf-hero-banner
+src/components/features/ctf-components/ctf-cta
+src/components/features/ctf-components/ctf-duplex
+src/components/features/ctf-components/ctf-info-block
+src/components/features/ctf-components/ctf-quote
+src/components/features/ctf-components/ctf-text-block
+src/components/features/ctf-components/ctf-product
+src/components/features/ctf-components/ctf-product-table
+src/components/features/ctf-components/ctf-product-feature
+src/components/features/ctf-components/ctf-person
+src/components/features/ctf-components/ctf-business-info
+src/components/features/card-person
+src/components/features/card-leadership
+src/components/features/author

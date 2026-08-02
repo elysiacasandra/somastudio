@@ -1,10 +1,14 @@
 import { Drawer } from '@mui/material';
 import { makeStyles } from '@mui/styles';
 
-import { NavigationFieldsFragment } from '@src/components/features/ctf-components/ctf-navigation/__generated/ctf-navigation.generated';
 import {
-  getLinkDisplayText,
-  getLinkHrefPrefix,
+  NavItemChildFieldsFragment,
+  NavItemFieldsFragment,
+  NavigationFieldsFragment,
+} from '@src/components/features/ctf-components/ctf-navigation/__generated/ctf-navigation.generated';
+import {
+  getNavItemHref,
+  getNavItemLabel,
 } from '@src/components/features/ctf-components/ctf-navigation/utils';
 import { Link } from '@src/components/shared/link';
 
@@ -37,32 +41,42 @@ interface MobileMenuPropsInterface extends NavigationFieldsFragment {
   onOpenChange: (isOpen: boolean) => any;
 }
 
+const renderMobileNavLink = (
+  item: NavItemFieldsFragment | NavItemChildFieldsFragment,
+  className: string,
+) => {
+  const href = getNavItemHref(item);
+  const label = getNavItemLabel(item);
+  const isButton = item.style === 'button';
+
+  return (
+    <li key={item.sys.id}>
+      <Link
+        href={href}
+        className={className}
+        target={item.openInNewTab ? '_blank' : undefined}
+        isButton={isButton}
+        variant={isButton ? 'contained' : undefined}
+      >
+        {label}
+      </Link>
+    </li>
+  );
+};
+
 export const CtfMobileMenu = (props: MobileMenuPropsInterface) => {
   const classes = useStyles();
 
   const { isOpen, onOpenChange } = props;
 
-  const onCloseClick = (e, reason) => {
+  const onCloseClick = (_e, reason) => {
     if (reason === 'backdropClick') {
       onOpenChange(false);
     }
   };
 
   const mobileMenuContent = props.items[0];
-
-  const renderMobileMenuLinks = menuGroup => {
-    return menuGroup?.items?.map(menuItem => {
-      const href = getLinkHrefPrefix(menuItem);
-      const linkText = getLinkDisplayText(menuItem);
-      return (
-        <li key={menuItem.sys.id}>
-          <Link href={href} className={classes.menuItem}>
-            {linkText}
-          </Link>
-        </li>
-      );
-    });
-  };
+  const navItems = mobileMenuContent?.itemsCollection?.items.filter(Boolean) ?? [];
 
   return (
     <Drawer
@@ -73,23 +87,41 @@ export const CtfMobileMenu = (props: MobileMenuPropsInterface) => {
       id="mobile-menu"
       aria-modal={true}
     >
-      {mobileMenuContent?.menuItemsCollection?.items.length && (
+      {navItems.length > 0 && (
         <nav role="navigation">
           <ul className={classes.menu}>
-            {mobileMenuContent.menuItemsCollection.items.map(
+            {navItems.map(
               menuItem =>
                 menuItem && (
                   <li key={menuItem.sys.id} className={classes.menuItem}>
-                    {!menuItem.link ? (
-                      menuItem.groupName
-                    ) : (
-                      <Link href={`/${menuItem.link.slug}`}>{menuItem.groupName}</Link>
-                    )}
-                    {!menuItem.link && menuItem.children && (
-                      <ul className={classes.submenu}>
-                        {renderMobileMenuLinks(menuItem.children)}
-                      </ul>
-                    )}
+                    {(() => {
+                      const children = menuItem.childrenCollection?.items.filter(Boolean) ?? [];
+                      const href = getNavItemHref(menuItem);
+                      const label = getNavItemLabel(menuItem);
+                      const isButton = menuItem.style === 'button';
+
+                      if (children.length > 0) {
+                        return (
+                          <>
+                            <span>{label}</span>
+                            <ul className={classes.submenu}>
+                              {children.map(child => renderMobileNavLink(child!, classes.menuItem))}
+                            </ul>
+                          </>
+                        );
+                      }
+
+                      return (
+                        <Link
+                          href={href}
+                          target={menuItem.openInNewTab ? '_blank' : undefined}
+                          isButton={isButton}
+                          variant={isButton ? 'contained' : undefined}
+                        >
+                          {label}
+                        </Link>
+                      );
+                    })()}
                   </li>
                 ),
             )}

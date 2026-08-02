@@ -1,18 +1,18 @@
 import * as Types from '../../../../../lib/__generated/graphql.types';
 
-import { PageLinkFieldsFragment } from '../../../page-link/__generated/page-link.generated';
-import { MenuGroupFieldsFragment } from '../../../../../lib/shared-fragments/__generated/ctf-menuGroup.generated';
-import { PageLinkFieldsFragmentDoc } from '../../../page-link/__generated/page-link.generated';
-import { MenuGroupFieldsFragmentDoc } from '../../../../../lib/shared-fragments/__generated/ctf-menuGroup.generated';
 import { useQuery, UseQueryOptions } from '@tanstack/react-query';
 import { customFetcher } from '@src/lib/fetchConfig';
-export type NavigationFieldsFragment = { __typename?: 'NavigationMenuCollection', items: Array<{ __typename?: 'NavigationMenu', menuItemsCollection?: { __typename?: 'NavigationMenuMenuItemsCollection', items: Array<{ __typename: 'MenuGroup', groupName?: string | null, sys: { __typename?: 'Sys', id: string }, link?: (
-          { __typename?: 'Page' }
-          & PageLinkFieldsFragment
-        ) | null, children?: (
-          { __typename?: 'MenuGroupFeaturedPagesCollection' }
-          & MenuGroupFieldsFragment
-        ) | null } | null> } | null } | null> };
+export type NavItemChildFieldsFragment = { __typename: 'NavItem', label?: string | null, externalUrl?: string | null, openInNewTab?: boolean | null, style?: string | null, sys: { __typename?: 'Sys', id: string }, page?: { __typename?: 'Page', slug?: string | null, pageName?: string | null } | null };
+
+export type NavItemFieldsFragment = { __typename: 'NavItem', label?: string | null, externalUrl?: string | null, openInNewTab?: boolean | null, style?: string | null, sys: { __typename?: 'Sys', id: string }, page?: { __typename?: 'Page', slug?: string | null, pageName?: string | null } | null, childrenCollection?: { __typename?: 'NavItemChildrenCollection', items: Array<(
+      { __typename?: 'NavItem' }
+      & NavItemChildFieldsFragment
+    ) | null> } | null };
+
+export type NavigationFieldsFragment = { __typename?: 'NavigationCollection', items: Array<{ __typename: 'Navigation', internalName?: string | null, sys: { __typename?: 'Sys', id: string }, itemsCollection?: { __typename?: 'NavigationItemsCollection', items: Array<(
+        { __typename?: 'NavItem' }
+        & NavItemFieldsFragment
+      ) | null> } | null } | null> };
 
 export type CtfNavigationQueryVariables = Types.Exact<{
   locale?: Types.InputMaybe<Types.Scalars['String']['input']>;
@@ -20,28 +20,60 @@ export type CtfNavigationQueryVariables = Types.Exact<{
 }>;
 
 
-export type CtfNavigationQuery = { __typename?: 'Query', navigationMenuCollection?: (
-    { __typename?: 'NavigationMenuCollection' }
+export type CtfNavigationQuery = { __typename?: 'Query', navigationCollection?: (
+    { __typename?: 'NavigationCollection' }
     & NavigationFieldsFragment
   ) | null };
 
 
+export const NavItemChildFieldsFragmentDoc = `
+    fragment NavItemChildFields on NavItem {
+  __typename
+  sys {
+    id
+  }
+  label
+  externalUrl
+  openInNewTab
+  style
+  page {
+    slug
+    pageName
+  }
+}
+    `;
+export const NavItemFieldsFragmentDoc = `
+    fragment NavItemFields on NavItem {
+  __typename
+  sys {
+    id
+  }
+  label
+  externalUrl
+  openInNewTab
+  style
+  page {
+    slug
+    pageName
+  }
+  childrenCollection(limit: 20) {
+    items {
+      ...NavItemChildFields
+    }
+  }
+}
+    `;
 export const NavigationFieldsFragmentDoc = `
-    fragment NavigationFields on NavigationMenuCollection {
+    fragment NavigationFields on NavigationCollection {
   items {
-    menuItemsCollection {
+    __typename
+    sys {
+      id
+    }
+    internalName
+    itemsCollection(limit: 20) {
       items {
-        __typename
-        sys {
-          id
-        }
-        groupName
-        link: groupLink {
-          ...PageLinkFields
-        }
-        children: featuredPagesCollection {
-          ...MenuGroupFields
-        }
+        ...NavItemFields
       }
     }
   }
@@ -49,13 +81,13 @@ export const NavigationFieldsFragmentDoc = `
     `;
 export const CtfNavigationDocument = `
     query CtfNavigation($locale: String, $preview: Boolean) {
-  navigationMenuCollection(locale: $locale, preview: $preview, limit: 1) {
+  navigationCollection(locale: $locale, preview: $preview, limit: 1) {
     ...NavigationFields
   }
 }
     ${NavigationFieldsFragmentDoc}
-${PageLinkFieldsFragmentDoc}
-${MenuGroupFieldsFragmentDoc}`;
+${NavItemFieldsFragmentDoc}
+${NavItemChildFieldsFragmentDoc}`;
 
 export const useCtfNavigationQuery = <
       TData = CtfNavigationQuery,

@@ -1,28 +1,26 @@
-export const getLinkDisplayText = menuItem => {
-  if ('pageName' in menuItem) {
-    return menuItem.pageName;
+import {
+  NavItemChildFieldsFragment,
+  NavItemFieldsFragment,
+} from './__generated/ctf-navigation.generated';
+
+export type NavItemLike = NavItemFieldsFragment | NavItemChildFieldsFragment;
+
+export const getNavItemLabel = (item: NavItemLike) => item.label ?? item.page?.pageName ?? '';
+
+export const getNavItemHref = (item: NavItemLike) => {
+  if (item.externalUrl) {
+    return item.externalUrl;
   }
-  if ('categoryName' in menuItem) {
-    return menuItem.categoryName;
+
+  if (item.page?.slug) {
+    return item.page.slug === 'home' ? '/' : `/${item.page.slug}`;
   }
-  if ('postName' in menuItem) {
-    return menuItem.postName;
-  }
-  return menuItem.slug;
+
+  return '#';
 };
 
-export const getLinkHrefPrefix = menuItem => {
-  if ('pageName' in menuItem) {
-    return `/${menuItem.slug}`;
-  }
+/** @deprecated Use getNavItemLabel */
+export const getLinkDisplayText = getNavItemLabel;
 
-  if ('categoryName' in menuItem) {
-    return `/category/${menuItem.slug}`;
-  }
-
-  if ('postName' in menuItem) {
-    return `/post/${menuItem.slug}`;
-  }
-
-  return `/${menuItem.slug}`;
-};
+/** @deprecated Use getNavItemHref */
+export const getLinkHrefPrefix = getNavItemHref;
