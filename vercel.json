@@ -5,6 +5,7 @@
   "installCommand": "yarn install",
   "env": {
     "REVALIDATE_SECONDS": "60",
-    "NEXT_PUBLIC_BASE_URL": "https://somastudio.au"
+    "NEXT_PUBLIC_BASE_URL": "https://somastudio.au",
+    "NEXT_PUBLIC_GA_MEASUREMENT_ID": "G-80M7DKSHCS"
   }
 }
