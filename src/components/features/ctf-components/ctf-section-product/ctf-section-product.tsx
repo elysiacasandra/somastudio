@@ -4,8 +4,13 @@ import { Box, Container, Typography } from '@mui/material';
 import { CtfAsset } from '@src/components/features/ctf-components/ctf-asset/ctf-asset';
 import { PageProductSectionFieldsFragment } from '@src/components/features/ctf-components/ctf-page/__generated/ctf-page.generated';
 import { CtfRichtext } from '@src/components/features/ctf-components/ctf-richtext/ctf-richtext';
+import { GiftUpCheckout } from '@src/components/features/giftup-checkout/giftup-checkout';
 import { Link } from '@src/components/shared/link';
 import LayoutContext, { defaultLayout } from '@src/layout-context';
+
+/** Product section uses Gift Up! when purchaseUrl is an on-page #purchase anchor. */
+const usesGiftUpCheckout = (purchaseUrl?: string | null) =>
+  Boolean(purchaseUrl && /#purchase\b/i.test(purchaseUrl));
 
 export const CtfSectionProduct = (props: PageProductSectionFieldsFragment) => {
   const {
@@ -25,7 +30,9 @@ export const CtfSectionProduct = (props: PageProductSectionFieldsFragment) => {
     return null;
   }
 
-  const formattedPrice = price != null && currency ? `${currency} ${price.toLocaleString()}` : null;
+  const giftUpCheckout = usesGiftUpCheckout(purchaseUrl);
+  const formattedPrice =
+    !giftUpCheckout && price != null && currency ? `${currency} ${price.toLocaleString()}` : null;
 
   return (
     <Box component="section" sx={{ py: 8, px: 3 }}>
@@ -58,7 +65,7 @@ export const CtfSectionProduct = (props: PageProductSectionFieldsFragment) => {
                 </Box>
               </LayoutContext.Provider>
             )}
-            {purchaseUrl && (
+            {!giftUpCheckout && purchaseUrl && (
               <Box sx={{ mt: 4 }}>
                 <Link href={purchaseUrl} isButton variant="contained">
                   Purchase
@@ -72,6 +79,12 @@ export const CtfSectionProduct = (props: PageProductSectionFieldsFragment) => {
             </Box>
           )}
         </Box>
+
+        {giftUpCheckout && (
+          <Box sx={{ mt: { xs: 5, md: 7 } }} {...inspectorMode({ fieldId: 'purchaseUrl' })}>
+            <GiftUpCheckout />
+          </Box>
+        )}
       </Container>
     </Box>
   );
