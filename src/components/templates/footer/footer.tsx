@@ -123,7 +123,7 @@ export const Footer = () => {
         <div className={classes.block}>
           <p className={classes.label}>Open hours</p>
           <p className={classes.text}>Monday – Friday</p>
-          <p className={classes.text}>06:00 – 22:00 hrs</p>
+          <p className={classes.text}>07:00 – 21:00 hrs</p>
           <p className={`${classes.text} ${classes.textSpaced}`}>Saturday – Sunday</p>
           <p className={classes.text}>07:00 – 18:00 hrs</p>
         </div>

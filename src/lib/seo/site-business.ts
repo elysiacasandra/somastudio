@@ -59,8 +59,8 @@ export const SITE_BUSINESS = {
   openingHours: [
     {
       days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '06:00',
-      closes: '22:00',
+      opens: '07:00',
+      closes: '21:00',
     },
     { days: ['Saturday', 'Sunday'], opens: '07:00', closes: '18:00' },
   ],
