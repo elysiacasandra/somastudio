@@ -5,6 +5,25 @@ import { CtfImage } from '@src/components/features/ctf-components/ctf-image/ctf-
 import { TeamSectionFieldsFragment } from '@src/components/features/ctf-components/ctf-page/__generated/ctf-page.generated';
 import { somaColors } from '@src/theme';
 
+/** Grid columns scale with team size so members are evenly distributed (not fixed to 4). */
+const memberGridColumns = (count: number) => {
+  if (count <= 1) {
+    return { xs: '1fr', sm: '1fr', md: '1fr' } as const;
+  }
+  if (count === 2) {
+    return {
+      xs: '1fr',
+      sm: 'repeat(2, minmax(0, 1fr))',
+      md: 'repeat(2, minmax(0, 1fr))',
+    } as const;
+  }
+  return {
+    xs: '1fr',
+    sm: 'repeat(2, minmax(0, 1fr))',
+    md: `repeat(${count}, minmax(0, 1fr))`,
+  } as const;
+};
+
 export const CtfTeamSection = (props: TeamSectionFieldsFragment) => {
   const {
     headline,
@@ -13,7 +32,8 @@ export const CtfTeamSection = (props: TeamSectionFieldsFragment) => {
     sys: { id },
   } = props;
   const inspectorMode = useContentfulInspectorMode({ entryId: id });
-  const members = (membersCollection?.items.filter(Boolean) ?? []).slice(0, 4);
+  const members = membersCollection?.items.filter(Boolean) ?? [];
+  const memberCount = members.length;
 
   return (
     <Box
@@ -54,11 +74,18 @@ export const CtfTeamSection = (props: TeamSectionFieldsFragment) => {
           sx={{
             display: 'grid',
             gap: { xs: 5, md: 4 },
-            gridTemplateColumns: {
-              xs: '1fr',
-              sm: '1fr 1fr',
-              md: 'repeat(4, 1fr)',
-            },
+            gridTemplateColumns: memberGridColumns(memberCount),
+            ...(memberCount === 1 && {
+              maxWidth: 320,
+              mx: 'auto',
+            }),
+            ...(memberCount === 3 && {
+              '& > *:last-child:nth-child(3):nth-last-child(1)': {
+                gridColumn: { sm: '1 / -1', md: 'auto' },
+                justifySelf: { sm: 'center', md: 'stretch' },
+                width: { sm: 'calc(50% - 8px)', md: 'auto' },
+              },
+            }),
           }}
         >
           {members.map(

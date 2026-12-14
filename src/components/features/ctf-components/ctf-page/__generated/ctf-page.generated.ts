@@ -305,7 +305,7 @@ export const TeamSectionFieldsFragmentDoc = `
   internalName
   headline
   intro
-  membersCollection(limit: 4) {
+  membersCollection(limit: 12) {
     items {
       ...TeamMemberFields
     }
