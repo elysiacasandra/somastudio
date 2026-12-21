@@ -44,8 +44,10 @@ function pagePath(slug: string, locale: string): string {
       : slug === 'home'
         ? `/${locale}`
         : `/${locale}/${slug}`;
-  const separator = path === '/' ? '/?' : '?';
-  return `${path}${separator}contentful_preview=1`;
+  if (path === '/') {
+    return '/?contentful_preview=1';
+  }
+  return `${path}?contentful_preview=1`;
 }
 
 /**

@@ -148,19 +148,32 @@ async function ensureLivePreviewMode() {
 }
 
 const deployedConfigurations = configurationsFor(deployedBaseUrl);
+const productionDescription =
+  'Live preview on somastudio.au — same URLs as the public site, with draft Contentful content.';
+
+/** Contentful often defaults to a platform literally named "Live Preview". */
+await upsertPreviewEnvironment({
+  name: 'Live Preview',
+  description: productionDescription,
+  configurations: deployedConfigurations,
+});
 
 await upsertPreviewEnvironment({
   name: 'Soma Studio Live Preview',
-  description:
-    'Live preview on somastudio.au with draft Contentful content (Preview API + inspector mode).',
+  description: productionDescription,
   configurations: deployedConfigurations,
 });
 
 if (localBaseUrl !== deployedBaseUrl) {
+  const localConfigurations = configurationsFor(localBaseUrl).map(config => ({
+    ...config,
+    enabled: process.env.KEEP_LOCAL_PREVIEW_ENABLED !== 'false',
+  }));
   await upsertPreviewEnvironment({
     name: 'Soma Studio — Local Live Preview',
-    description: 'Live preview against a local Next.js dev server.',
-    configurations: configurationsFor(localBaseUrl),
+    description:
+      'Optional: run `yarn dev` locally, then pick this platform. Production editors should use Live Preview / Soma Studio Live Preview.',
+    configurations: localConfigurations,
   });
 }
 
@@ -174,7 +187,7 @@ Production page preview URL:
 
 In Contentful (space ${spaceId}):
   1. Open a Page entry
-  2. Preview → **Soma Studio Live Preview** → Live preview
+  2. Preview → **Live Preview** or **Soma Studio Live Preview** (not “Local” unless yarn dev is running)
   3. Ensure Vercel has CONTENTFUL_PREVIEW_SECRET and CONTENTFUL_PREVIEW_ACCESS_TOKEN set
 
 Deeplink: https://app.contentful.com/spaces/${spaceId}/settings/content_preview
