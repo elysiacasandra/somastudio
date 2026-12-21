@@ -93,8 +93,9 @@ module.exports = withPlugins(plugins, {
     // Single Live Preview SDK instance (avoids "call init() first" from duplicate bundles).
     config.resolve.alias = {
       ...config.resolve.alias,
-      '@contentful/live-preview': path.dirname(
-        require.resolve('@contentful/live-preview/package.json'),
+      '@contentful/live-preview': path.join(
+        path.dirname(require.resolve('@contentful/live-preview')),
+        '..',
       ),
     };
 
