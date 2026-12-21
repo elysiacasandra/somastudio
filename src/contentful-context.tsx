@@ -1,6 +1,6 @@
 import { useContext, createContext } from 'react';
 
-import { isContentfulPreviewQuery } from '@src/lib/preview-session';
+import { isContentfulPreviewQuery, isEmbeddedContentfulPreview } from '@src/lib/preview-session';
 import contentfulConfig from 'contentful.config';
 import i18nConfig from 'next-i18next.config.js';
 const { i18n } = i18nConfig;
@@ -36,7 +36,10 @@ export const useContentfulContext = () => useContext(ContentfulContext);
  */
 const ContentfulContentProvider = ({ children, router }) => {
   const previewActive =
-    router.isPreview || !!router.query.preview || isContentfulPreviewQuery(router.query);
+    router.isPreview ||
+    !!router.query.preview ||
+    isContentfulPreviewQuery(router.query) ||
+    isEmbeddedContentfulPreview();
 
   return (
     <ContentfulContext.Provider

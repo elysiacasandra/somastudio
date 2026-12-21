@@ -106,26 +106,34 @@ async function cma(method, path, body, version) {
   return data;
 }
 
-async function upsertPreviewEnvironment({ name, description, configurations }) {
+/**
+ * Contentful merges preview configurations on PUT (old localhost URLs stick around).
+ * Delete + recreate so only the intended URLs remain.
+ */
+async function replacePreviewEnvironment({ name, description, configurations }) {
   const existing = await cma('GET', `/spaces/${spaceId}/preview_environments`);
   const match = (existing.items || []).find(item => item.name === name);
 
-  const payload = { name, description, configurations };
-
   if (match) {
-    const updated = await cma(
-      'PUT',
-      `/spaces/${spaceId}/preview_environments/${match.sys.id}`,
-      payload,
-      match.sys.version,
-    );
-    console.log(`Updated preview platform: ${name} (${updated.sys.id})`);
-    return updated;
+    await cma('DELETE', `/spaces/${spaceId}/preview_environments/${match.sys.id}`);
+    console.log(`Removed preview platform (stale configs): ${name}`);
   }
 
-  const created = await cma('POST', `/spaces/${spaceId}/preview_environments`, payload);
+  const created = await cma('POST', `/spaces/${spaceId}/preview_environments`, {
+    name,
+    description,
+    configurations,
+  });
   console.log(`Created preview platform: ${name} (${created.sys.id})`);
   return created;
+}
+
+async function deletePreviewEnvironment(name) {
+  const existing = await cma('GET', `/spaces/${spaceId}/preview_environments`);
+  const match = (existing.items || []).find(item => item.name === name);
+  if (!match) return;
+  await cma('DELETE', `/spaces/${spaceId}/preview_environments/${match.sys.id}`);
+  console.log(`Deleted preview platform: ${name}`);
 }
 
 async function ensureLivePreviewMode() {
@@ -152,30 +160,14 @@ const productionDescription =
   'Live preview on somastudio.au — same URLs as the public site, with draft Contentful content.';
 
 /** Contentful often defaults to a platform literally named "Live Preview". */
-await upsertPreviewEnvironment({
+await replacePreviewEnvironment({
   name: 'Live Preview',
   description: productionDescription,
   configurations: deployedConfigurations,
 });
 
-await upsertPreviewEnvironment({
-  name: 'Soma Studio Live Preview',
-  description: productionDescription,
-  configurations: deployedConfigurations,
-});
-
-if (localBaseUrl !== deployedBaseUrl) {
-  const localConfigurations = configurationsFor(localBaseUrl).map(config => ({
-    ...config,
-    enabled: process.env.KEEP_LOCAL_PREVIEW_ENABLED !== 'false',
-  }));
-  await upsertPreviewEnvironment({
-    name: 'Soma Studio — Local Live Preview',
-    description:
-      'Optional: run `yarn dev` locally, then pick this platform. Production editors should use Live Preview / Soma Studio Live Preview.',
-    configurations: localConfigurations,
-  });
-}
+await deletePreviewEnvironment('Soma Studio — Local Live Preview');
+await deletePreviewEnvironment('Soma Studio Live Preview');
 
 await ensureLivePreviewMode();
 
@@ -187,7 +179,7 @@ Production page preview URL:
 
 In Contentful (space ${spaceId}):
   1. Open a Page entry
-  2. Preview → **Live Preview** or **Soma Studio Live Preview** (not “Local” unless yarn dev is running)
+  2. Preview → **Live Preview** (somastudio.au only — run yarn sync:preview after secret changes)
   3. Ensure Vercel has CONTENTFUL_PREVIEW_SECRET and CONTENTFUL_PREVIEW_ACCESS_TOKEN set
 
 Deeplink: https://app.contentful.com/spaces/${spaceId}/settings/content_preview

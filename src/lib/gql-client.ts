@@ -12,6 +12,11 @@ export const queryConfig = {
   queryCache: new QueryCache({
     // INTERVIEW: Failure mode — global GraphQL error redirects to 404. Simple UX; log to Sentry in production.
     onError: () => {
+      const inPreview =
+        Router.isPreview ||
+        Router.query?.contentful_preview === '1' ||
+        Router.query?.preview === 'true';
+      if (inPreview) return;
       Router.push({ pathname: '/404' });
     },
   }),

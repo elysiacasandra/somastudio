@@ -1,4 +1,4 @@
-import { encodeGraphQLResponse } from '@contentful/live-preview';
+import { encodeGraphQLResponse } from '@contentful/content-source-maps';
 
 /**
  * INTERVIEW: Security trade-off — tokens are available client-side (via next.config.js env).
@@ -46,8 +46,12 @@ export function customFetcher<TData, TVariables extends { preview?: boolean | nu
     }
 
     if (variables?.preview) {
-      const encoded = encodeGraphQLResponse(json) as { data: TData };
-      return encoded.data ?? json.data;
+      try {
+        const encoded = encodeGraphQLResponse(json) as { data: TData };
+        return encoded.data ?? json.data;
+      } catch {
+        return json.data;
+      }
     }
 
     return json.data;

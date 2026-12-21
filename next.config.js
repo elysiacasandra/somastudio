@@ -1,4 +1,5 @@
 require('dotenv').config();
+const path = require('path');
 const nextComposePlugins = require('next-compose-plugins');
 
 const headers = require('./config/headers');
@@ -88,6 +89,14 @@ module.exports = withPlugins(plugins, {
     });
 
     includePolyfills(config);
+
+    // Single Live Preview SDK instance (avoids "call init() first" from duplicate bundles).
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      '@contentful/live-preview': path.dirname(
+        require.resolve('@contentful/live-preview/package.json'),
+      ),
+    };
 
     return config;
   },

@@ -6,7 +6,7 @@ import { AppProps } from 'next/app';
 import Head from 'next/head';
 import Script from 'next/script';
 import { appWithTranslation, SSRConfig } from 'next-i18next';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 
 import { Layout } from '@src/components/templates/layout/layout';
 import { useContentfulContext, ContentfulContentProvider } from '@src/contentful-context';
@@ -25,7 +25,6 @@ const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || '
  */
 const LivePreviewProvider = ({ children }) => {
   const { previewActive, locale, spaceIds, environment } = useContentfulContext();
-
   return (
     <ContentfulLivePreviewProvider
       locale={locale}
@@ -43,14 +42,42 @@ const LivePreviewProvider = ({ children }) => {
 
 type CustomPageProps = SSRConfig & { dehydratedState: DehydratedState; err: Error };
 
+const AppChrome = ({
+  dehydratedState,
+  Component,
+  pageProps,
+  err,
+}: {
+  dehydratedState: DehydratedState;
+  Component: AppProps['Component'];
+  pageProps: Record<string, unknown>;
+  err?: Error;
+}) => {
+  const { previewActive } = useContentfulContext();
+  const [queryClient] = useState(() => new QueryClient(queryConfig));
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      {process.env.NODE_ENV === 'development' ? <ReactQueryDevtools initialIsOpen={false} /> : null}
+      <StyledEngineProvider injectFirst>
+        <ThemeProvider theme={somaTheme}>
+          <Hydrate state={dehydratedState}>
+            <Layout preview={previewActive}>
+              <Component {...pageProps} err={err} />
+            </Layout>
+          </Hydrate>
+        </ThemeProvider>
+      </StyledEngineProvider>
+    </QueryClientProvider>
+  );
+};
+
 const CustomApp = ({
   Component,
   router,
   pageProps: originalPageProps,
 }: AppProps<CustomPageProps>) => {
-  const [queryClient] = useState(() => new QueryClient(queryConfig));
   const { dehydratedState, err, ...pageProps } = originalPageProps;
-  const { previewActive } = useContentfulContext();
 
   useEffect(() => {
     // INTERVIEW: MUI JSS SSR — styles injected in _document, removed after hydration to avoid duplication.
@@ -119,19 +146,12 @@ const CustomApp = ({
 
       <ContentfulContentProvider router={router}>
         <LivePreviewProvider>
-          <QueryClientProvider client={queryClient}>
-            <ReactQueryDevtools initialIsOpen={false} />
-            <StyledEngineProvider injectFirst>
-              <ThemeProvider theme={somaTheme}>
-                {/* INTERVIEW: Hydration boundary — ISR-prefetched React Query cache reused on client (no refetch on mount). */}
-                <Hydrate state={dehydratedState}>
-                  <Layout preview={previewActive}>
-                    <Component {...pageProps} err={err} />
-                  </Layout>
-                </Hydrate>
-              </ThemeProvider>
-            </StyledEngineProvider>
-          </QueryClientProvider>
+          <AppChrome
+            dehydratedState={dehydratedState}
+            Component={Component}
+            pageProps={pageProps}
+            err={err}
+          />
         </LivePreviewProvider>
       </ContentfulContentProvider>
     </>

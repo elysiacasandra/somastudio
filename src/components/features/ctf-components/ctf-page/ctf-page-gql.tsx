@@ -46,7 +46,7 @@ const CtfPageGql = ({ slug: slugFromProps }: Props) => {
       locale,
       preview: previewActive,
     },
-    previewActive ? { staleTime: 0, refetchOnMount: 'always' } : undefined,
+    previewActive ? { staleTime: 0, refetchOnMount: true } : undefined,
   );
 
   const page = useContentfulLiveUpdates(tryget(() => data?.pageCollection!.items[0]));
