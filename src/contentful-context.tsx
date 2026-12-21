@@ -1,8 +1,12 @@
 import { useContext, createContext } from 'react';
 
+import { isContentfulPreviewQuery } from '@src/lib/preview-session';
 import contentfulConfig from 'contentful.config';
 import i18nConfig from 'next-i18next.config.js';
 const { i18n } = i18nConfig;
+
+const CONTENTFUL_ENVIRONMENT =
+  process.env.CONTENTFUL_ENVIRONMENT || process.env.NEXT_PUBLIC_CONTENTFUL_ENVIRONMENT || 'master';
 
 export interface ContentfulContextInterface {
   locale: string;
@@ -10,6 +14,7 @@ export interface ContentfulContextInterface {
     main: string;
   };
   previewActive: boolean;
+  environment: string;
 }
 
 export const contentfulContextValue: ContentfulContextInterface = {
@@ -18,6 +23,7 @@ export const contentfulContextValue: ContentfulContextInterface = {
     main: contentfulConfig.contentful.space_id,
   },
   previewActive: false,
+  environment: CONTENTFUL_ENVIRONMENT,
 };
 
 export const ContentfulContext = createContext<ContentfulContextInterface>(contentfulContextValue);
@@ -29,7 +35,8 @@ export const useContentfulContext = () => useContext(ContentfulContext);
  * Editors enter via /api/preview (Next.js Preview Mode) or legacy ?preview=true query param.
  */
 const ContentfulContentProvider = ({ children, router }) => {
-  const previewActive = router.isPreview || !!router.query.preview;
+  const previewActive =
+    router.isPreview || !!router.query.preview || isContentfulPreviewQuery(router.query);
 
   return (
     <ContentfulContext.Provider
@@ -38,6 +45,7 @@ const ContentfulContentProvider = ({ children, router }) => {
         spaceIds: {
           main: contentfulConfig.contentful.space_id,
         },
+        environment: CONTENTFUL_ENVIRONMENT,
         previewActive,
       }}
     >

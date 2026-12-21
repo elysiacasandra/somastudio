@@ -1,17 +1,51 @@
 /**
- * Creates Contentful Content Preview platforms for Live Preview.
+ * Syncs Contentful Live Preview platforms for Soma Studio (page + product).
  *
- * Usage:
- *   CONTENTFUL_MANAGEMENT_TOKEN=CFPAT-... node scripts/setup-live-preview.mjs
+ * Usage (from repo root):
+ *   yarn sync:preview
  *
- * Requires: CONTENTFUL_SPACE_ID, CONTENTFUL_PREVIEW_SECRET, NEXT_PUBLIC_BASE_URL (optional)
+ * Primary preview host: https://somastudio.au (draft content on production URL).
+ * Local optional: set PREVIEW_LOCAL_BASE_URL=http://localhost:3000
  */
-import 'dotenv/config';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { homedir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+
+import { config as loadEnv } from 'dotenv';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const root = join(__dirname, '..');
+
+for (const name of ['.env.local', '.env']) {
+  const path = join(root, name);
+  if (existsSync(path)) loadEnv({ path });
+}
+
+function managementTokenFromRc() {
+  const rcPath = join(homedir(), '.contentfulrc.json');
+  if (!existsSync(rcPath)) return '';
+  try {
+    const rc = JSON.parse(readFileSync(rcPath, 'utf8'));
+    return typeof rc.managementToken === 'string' ? rc.managementToken : '';
+  } catch {
+    return '';
+  }
+}
 
 const spaceId = (process.env.CONTENTFUL_SPACE_ID || '').replace(/['"]/g, '').trim();
-const cmaToken = (process.env.CONTENTFUL_MANAGEMENT_TOKEN || '').replace(/['"]/g, '').trim();
+const cmaToken = (
+  process.env.CONTENTFUL_MANAGEMENT_TOKEN || managementTokenFromRc()
+).replace(/['"]/g, '').trim();
 const previewSecret = (process.env.CONTENTFUL_PREVIEW_SECRET || '').replace(/['"]/g, '').trim();
-const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000/').replace(/\/?$/, '');
+const deployedBaseUrl = (
+  process.env.SOMA_PREVIEW_BASE_URL || 'https://somastudio.au'
+).replace(/\/?$/, '');
+const localBaseUrl = (
+  process.env.PREVIEW_LOCAL_BASE_URL ||
+  process.env.NEXT_PUBLIC_BASE_URL ||
+  'http://localhost:3000'
+).replace(/\/?$/, '');
 
 if (!spaceId || !cmaToken || !previewSecret) {
   console.error(`
@@ -23,13 +57,33 @@ Missing env. Set:
   process.exit(1);
 }
 
-const pagePreviewUrl = `${baseUrl}/api/preview?secret=${encodeURIComponent(
-  previewSecret,
-)}&slug={entry.fields.slug}&locale={locale}`;
+function previewUrl(baseUrl) {
+  return `${baseUrl}/api/preview?secret=${encodeURIComponent(
+    previewSecret,
+  )}&slug={entry.fields.slug}&locale={locale}`;
+}
 
-const productPreviewUrl = `${baseUrl}/api/preview?secret=${encodeURIComponent(
-  previewSecret,
-)}&slug=gift-cards&locale={locale}`;
+const productPreviewUrl = baseUrl =>
+  `${baseUrl}/api/preview?secret=${encodeURIComponent(
+    previewSecret,
+  )}&slug=gift-cards&locale={locale}`;
+
+function configurationsFor(baseUrl) {
+  return [
+    {
+      contentType: 'page',
+      enabled: true,
+      example: false,
+      url: previewUrl(baseUrl),
+    },
+    {
+      contentType: 'product',
+      enabled: true,
+      example: false,
+      url: productPreviewUrl(baseUrl),
+    },
+  ];
+}
 
 async function cma(method, path, body, version) {
   const res = await fetch(`https://api.contentful.com${path}`, {
@@ -74,46 +128,54 @@ async function upsertPreviewEnvironment({ name, description, configurations }) {
   return created;
 }
 
-const configurations = [
-  {
-    contentType: 'page',
-    enabled: true,
-    example: false,
-    url: pagePreviewUrl,
-  },
-  {
-    contentType: 'product',
-    enabled: true,
-    example: false,
-    url: productPreviewUrl,
-  },
-];
+async function ensureLivePreviewMode() {
+  try {
+    const ui = await cma('GET', `/spaces/${spaceId}/environments/master/ui_config`);
+    if (ui.livePreview?.previewMode === 'livePreview') {
+      console.log('Space UI config: live preview mode already enabled');
+      return;
+    }
+    await cma(
+      'PUT',
+      `/spaces/${spaceId}/environments/master/ui_config`,
+      { ...ui, livePreview: { previewMode: 'livePreview' } },
+      ui.sys?.version,
+    );
+    console.log('Space UI config: set preview mode to livePreview');
+  } catch (err) {
+    console.warn('Could not update UI config (live preview mode):', err.message);
+  }
+}
+
+const deployedConfigurations = configurationsFor(deployedBaseUrl);
 
 await upsertPreviewEnvironment({
-  name: 'Soma Studio — Local Live Preview',
+  name: 'Soma Studio Live Preview',
   description:
-    'Next.js Preview Mode + Contentful Live Preview (inspector + live updates). Run npm run dev, then open a Page entry.',
-  configurations,
+    'Live preview on somastudio.au with draft Contentful content (Preview API + inspector mode).',
+  configurations: deployedConfigurations,
 });
 
-if (!baseUrl.includes('localhost')) {
+if (localBaseUrl !== deployedBaseUrl) {
   await upsertPreviewEnvironment({
-    name: 'Soma Studio — Deployed Live Preview',
-    description: 'Live Preview against the deployed NEXT_PUBLIC_BASE_URL.',
-    configurations,
+    name: 'Soma Studio — Local Live Preview',
+    description: 'Live preview against a local Next.js dev server.',
+    configurations: configurationsFor(localBaseUrl),
   });
 }
+
+await ensureLivePreviewMode();
 
 console.log(`
 Done.
 
-Preview URL template:
-  ${pagePreviewUrl}
+Production page preview URL:
+  ${previewUrl(deployedBaseUrl)}
 
-In Contentful:
-  1. Open a Page entry (e.g. Homepage)
-  2. Open the preview / Live Preview pane
-  3. Ensure local app is running: npm run dev
+In Contentful (space ${spaceId}):
+  1. Open a Page entry
+  2. Preview → **Soma Studio Live Preview** → Live preview
+  3. Ensure Vercel has CONTENTFUL_PREVIEW_SECRET and CONTENTFUL_PREVIEW_ACCESS_TOKEN set
 
 Deeplink: https://app.contentful.com/spaces/${spaceId}/settings/content_preview
 `);

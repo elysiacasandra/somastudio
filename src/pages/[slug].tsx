@@ -46,10 +46,12 @@ export const getStaticProps: GetStaticProps = async ({ locale, params, preview }
       preview: preview ?? false,
     });
 
-    return {
-      props,
-      revalidate: getRevalidateSeconds(),
-    };
+    return preview
+      ? { props }
+      : {
+          props,
+          revalidate: getRevalidateSeconds(),
+        };
   } catch {
     return {
       notFound: true,

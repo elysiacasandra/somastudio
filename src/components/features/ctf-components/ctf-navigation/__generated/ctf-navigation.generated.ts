@@ -80,7 +80,7 @@ export const NavigationFieldsFragmentDoc = `
 }
     `;
 export const CtfNavigationDocument = `
-    query CtfNavigation($locale: String, $preview: Boolean) {
+    query CtfNavigation($locale: String, $preview: Boolean) @contentSourceMaps {
   navigationCollection(locale: $locale, preview: $preview, limit: 1) {
     ...NavigationFields
   }

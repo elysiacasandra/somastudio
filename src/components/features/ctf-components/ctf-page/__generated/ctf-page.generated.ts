@@ -406,7 +406,7 @@ export const CtfPageFieldsFragmentDoc = `
 }
     `;
 export const CtfPageDocument = `
-    query CtfPage($slug: String!, $locale: String, $preview: Boolean) {
+    query CtfPage($slug: String!, $locale: String, $preview: Boolean) @contentSourceMaps {
   pageCollection(
     where: {slug: $slug}
     locale: $locale

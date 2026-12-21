@@ -24,11 +24,13 @@ const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || '
  * (inspector + live updates) for editors only. Production traffic uses the delivery API.
  */
 const LivePreviewProvider = ({ children }) => {
-  const { previewActive, locale } = useContentfulContext();
+  const { previewActive, locale, spaceIds, environment } = useContentfulContext();
 
   return (
     <ContentfulLivePreviewProvider
       locale={locale}
+      space={spaceIds.main}
+      environment={environment}
       enableInspectorMode={previewActive}
       enableLiveUpdates={previewActive}
       targetOrigin={['https://app.contentful.com', 'https://app.eu.contentful.com']}

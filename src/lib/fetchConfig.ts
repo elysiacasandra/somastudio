@@ -1,3 +1,5 @@
+import { encodeGraphQLResponse } from '@contentful/live-preview';
+
 /**
  * INTERVIEW: Security trade-off — tokens are available client-side (via next.config.js env).
  * CDA/CPA tokens are read-only; acceptable for public CMS content but not for secrets.
@@ -41,6 +43,11 @@ export function customFetcher<TData, TVariables extends { preview?: boolean | nu
       const { message } = json.errors[0];
 
       throw new Error(message);
+    }
+
+    if (variables?.preview) {
+      const encoded = encodeGraphQLResponse(json) as { data: TData };
+      return encoded.data ?? json.data;
     }
 
     return json.data;
