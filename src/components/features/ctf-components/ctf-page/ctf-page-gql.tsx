@@ -7,8 +7,10 @@ import { useCtfPageQuery } from '@src/components/features/ctf-components/ctf-pag
 import { PageError } from '@src/components/features/errors/page-error';
 import { JsonLd } from '@src/components/features/seo/json-ld';
 import { useContentfulContext } from '@src/contentful-context';
+import { CHOOSE_CARE_FAQS, CHOOSE_CARE_SLUG } from '@src/lib/content/choose-care-guide';
 import {
   buildBreadcrumbJsonLd,
+  buildFaqPageJsonLd,
   buildLocalBusinessJsonLd,
   buildServiceJsonLd,
   buildWebsiteJsonLd,
@@ -104,6 +106,7 @@ const CtfPageGql = ({ slug: slugFromProps }: Props) => {
           path: `/${page.slug}`,
         })
       : null,
+    page.slug === CHOOSE_CARE_SLUG ? buildFaqPageJsonLd([...CHOOSE_CARE_FAQS]) : null,
   ].filter(Boolean) as Record<string, unknown>[];
 
   return (
