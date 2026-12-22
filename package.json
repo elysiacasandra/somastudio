@@ -23,8 +23,7 @@
     "graphql-codegen:watch": "graphql-codegen --watch -r dotenv/config --config codegen.ts",
     "setup": "./bin/setup.sh",
     "setup:live-preview": "node scripts/setup-live-preview.mjs",
-    "sync:preview": "node scripts/setup-live-preview.mjs",
-    "seed:choose-care-draft": "node scripts/seed-choose-care-draft.mjs"
+    "sync:preview": "node scripts/setup-live-preview.mjs"
   },
   "lint-staged": {
     "src/**/*.{js,jsx,ts,tsx}": [

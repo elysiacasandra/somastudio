@@ -38,7 +38,6 @@ export const CtfTeamSection = (props: TeamSectionFieldsFragment) => {
   return (
     <Box
       component="section"
-      id="our-team-practitioners"
       sx={{
         py: { xs: 8, md: 12 },
         px: 3,
